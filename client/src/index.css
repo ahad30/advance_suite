@@ -2,6 +2,36 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Self-hosted, Latin only (public/fonts, licence in LICENSE.txt); the 500 display face is preloaded in index.html. */
+@font-face {
+	font-family: "Cormorant Garamond";
+	font-style: normal;
+	font-weight: 500;
+	font-display: swap;
+	src: url("/fonts/cormorant-garamond-latin-500-normal.woff2") format("woff2");
+}
+@font-face {
+	font-family: "Cormorant Garamond";
+	font-style: italic;
+	font-weight: 500;
+	font-display: swap;
+	src: url("/fonts/cormorant-garamond-latin-500-italic.woff2") format("woff2");
+}
+@font-face {
+	font-family: "Cormorant Garamond";
+	font-style: normal;
+	font-weight: 600;
+	font-display: swap;
+	src: url("/fonts/cormorant-garamond-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+	font-family: "Inter";
+	font-style: normal;
+	font-weight: 100 900;
+	font-display: swap;
+	src: url("/fonts/inter-latin-wght-normal.woff2") format("woff2");
+}
+
 /* Design tokens: space-separated RGB so Tailwind can apply opacity (bg-ink/60). Values: PHASE1_PLAN.md section 5. */
 @layer base {
 	:root {
@@ -69,5 +99,13 @@
 
 	.eyebrow {
 		@apply text-2xs font-medium uppercase text-ink-muted;
+	}
+
+	.link-underline {
+		@apply bg-gradient-to-r from-current to-current bg-[length:0%_1px] bg-left-bottom bg-no-repeat transition-[background-size] duration-300 ease-out hover:bg-[length:100%_1px] focus-visible:bg-[length:100%_1px];
+	}
+
+	.section-y {
+		@apply py-16 md:py-24 lg:py-32;
 	}
 }

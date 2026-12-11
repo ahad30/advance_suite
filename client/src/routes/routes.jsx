@@ -8,15 +8,22 @@ import ErrorPage, { NotFound } from "@/Shared/ErrorPage/ErrorPage";
  */
 const page = (load) => () => load().then((m) => ({ Component: m.default }));
 
-//* Each milestone adds its pages here. Account and dashboard routes go inside <RequireAuth> in Phase 2/3.
+//* Each milestone adds its pages here. CheckoutLayout and ContentLayout get their routes in (f) and (g);
+//* account and dashboard routes go inside <RequireAuth> in Phase 2/3.
 export const routeConfig = [
 	{
 		path: "/",
 		element: <MainLayout />,
+		//? only reached when the frame itself fails to render; page errors are caught below, inside the frame
 		errorElement: <ErrorPage />,
 		children: [
-			{ index: true, lazy: page(() => import("@/pages/Home/Home")) },
-			{ path: "*", element: <NotFound /> },
+			{
+				errorElement: <ErrorPage />,
+				children: [
+					{ index: true, lazy: page(() => import("@/pages/Home/Home")) },
+					{ path: "*", element: <NotFound /> },
+				],
+			},
 		],
 	},
 ];
