@@ -43,6 +43,27 @@ node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
   DB_NAME=advance_suite_test DB_USER=postgres DB_PASSWORD=... npm run test:api
   ```
 
+## Endpoints
+
+All under `/api`. Lists take `?page&limit`; the full contract is in `PHASE1_PLAN.md` §3.
+
+| Method     | Path                                                  | Notes                                                                                                                                                         |
+| ---------- | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GET        | `/health`                                             | Also served outside `/api`, at `/health`                                                                                                                      |
+| GET        | `/products`                                           | Filters `category size color` (comma lists), `collection fabric fit minPrice maxPrice inStock isNew q`; `sort` = `newest price_asc price_desc rating popular` |
+| GET        | `/products/facets`                                    | Same filters; each group is counted without its own selection                                                                                                 |
+| GET        | `/products/:slug`                                     | 404 unless the product is active                                                                                                                              |
+| GET        | `/products/:slug/related`                             | `?limit` (default 8, max 12)                                                                                                                                  |
+| GET        | `/products/:slug/complete-the-look`                   | One piece each from trousers, waistcoats, shirts and accessories, closest in colour                                                                           |
+| GET · POST | `/products/:slug/reviews`                             | GET: approved only, `?rating&sort=newest\|highest\|lowest`. POST: 10 per 15 min per IP                                                                        |
+| GET        | `/categories` · `/collections` · `/collections/:slug` | With live product counts                                                                                                                                      |
+| GET        | `/fabrics` · `/fabrics/:slug`                         | `?weave&season&composition&minWeight&maxWeight`; `meta.options` lists weaves and seasons                                                                      |
+| GET        | `/search/suggest`                                     | `?q` (2+ characters); full-text first, fuzzy title match only when nothing matches                                                                            |
+| GET        | `/settings/public`                                    | Currency, free-shipping threshold, shipping rates, announcements                                                                                              |
+| GET        | `/sitemap.xml`                                        | Links use `FRONTEND_URL`                                                                                                                                      |
+
+Stock is never published as a number: variants and cards carry `in_stock`, `low_stock` or `sold_out`, and `stockLeft` only when 3 or fewer remain.
+
 ## Layout
 
 ```
