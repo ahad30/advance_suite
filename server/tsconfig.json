@@ -1,0 +1,32 @@
+{
+	"compilerOptions": {
+		"target": "es2022",
+		"module": "NodeNext",
+		"moduleResolution": "NodeNext",
+		"esModuleInterop": true,
+		"resolveJsonModule": true,
+		"baseUrl": "./",
+		"rootDir": "src",
+		"outDir": "dist/",
+		"strict": true,
+		"noImplicitAny": true,
+		"strictNullChecks": true,
+		"noUnusedLocals": true,
+		"noUnusedParameters": true,
+		"noFallthroughCasesInSwitch": true,
+		"forceConsistentCasingInFileNames": true,
+		"skipLibCheck": true,
+		"sourceMap": true,
+		"paths": {
+			"@libs/*": ["src/libs/*"],
+			"@configs/*": ["src/libs/configs/*"],
+			"@models/*": ["src/models/*"],
+			"@modules/*": ["src/modules/*"],
+			"@middlewares/*": ["src/middlewares/*"],
+			"@routers/*": ["src/routers/*"],
+			"@utils/*": ["src/utils/*"]
+		}
+	},
+	"include": ["src/**/*"],
+	"exclude": ["dist", "node_modules"]
+}

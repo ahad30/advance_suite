@@ -1,0 +1,15 @@
+{
+	"name": "advance-suite",
+	"private": true,
+	"description": "Advance Suite: premium men's tailoring storefront (client + server)",
+	"scripts": {
+		"prepare": "husky",
+		"format": "prettier --write .",
+		"format:check": "prettier --check ."
+	},
+	"devDependencies": {
+		"husky": "^9.1.7",
+		"lint-staged": "^17.7.0",
+		"prettier": "^3.10.2"
+	}
+}

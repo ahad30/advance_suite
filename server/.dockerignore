@@ -1,0 +1,9 @@
+node_modules
+dist
+coverage
+test
+public/uploads/*
+public/storage/*
+.env
+.env.*
+*.log

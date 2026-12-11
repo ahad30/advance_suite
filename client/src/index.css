@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design tokens: space-separated RGB so Tailwind can apply opacity (bg-ink/60). Values: PHASE1_PLAN.md section 5. */
+@layer base {
+	:root {
+		--color-bg: 247 243 236;
+		--color-surface: 239 232 220;
+		--color-surface-2: 229 220 203;
+		--color-ink: 30 28 26;
+		--color-ink-muted: 94 88 80;
+		--color-line: 216 207 191;
+		--color-accent: 110 31 42;
+		--color-accent-ink: 255 255 255;
+		--color-brass: 154 123 69;
+		--color-success: 62 107 72;
+		--color-warning: 154 106 18;
+		--color-danger: 162 49 43;
+
+		--font-display: "Cormorant Garamond", "Playfair Display", Georgia, "Times New Roman", serif;
+		--font-sans: "Inter", "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+		color-scheme: light;
+	}
+
+	[data-theme="dark"] {
+		--color-bg: 20 19 17;
+		--color-surface: 28 26 23;
+		--color-surface-2: 37 34 30;
+		--color-ink: 242 237 228;
+		--color-ink-muted: 179 170 157;
+		--color-line: 55 51 45;
+		--color-accent: 192 96 108;
+		--color-accent-ink: 20 19 17;
+		--color-brass: 201 168 102;
+		--color-success: 120 170 130;
+		--color-warning: 214 168 80;
+		--color-danger: 222 110 100;
+
+		color-scheme: dark;
+	}
+
+	html {
+		@apply bg-bg font-sans text-ink antialiased;
+		text-rendering: optimizeLegibility;
+	}
+
+	:focus-visible {
+		@apply outline outline-2 outline-offset-2 outline-accent;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		*,
+		*::before,
+		*::after {
+			animation-duration: 0.01ms !important;
+			animation-iteration-count: 1 !important;
+			scroll-behavior: auto !important;
+			transition-duration: 0.01ms !important;
+		}
+	}
+}
+
+@layer components {
+	.container-page {
+		@apply mx-auto w-full max-w-container px-4 md:px-6 lg:px-10;
+	}
+
+	.eyebrow {
+		@apply text-2xs font-medium uppercase text-ink-muted;
+	}
+}

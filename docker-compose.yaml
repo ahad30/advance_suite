@@ -1,0 +1,52 @@
+services:
+  db:
+    image: postgres:18-alpine
+    container_name: advance-suite-db
+    environment:
+      POSTGRES_DB: advance_suite
+      POSTGRES_USER: advance
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-advance}
+    ports:
+      - "5433:5432"
+    volumes:
+      - advance-suite-db:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U advance -d advance_suite"]
+      interval: 5s
+      retries: 10
+
+  server:
+    build: ./server
+    container_name: advance-suite-server
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 5000
+      APP_URL: http://localhost:8080
+      FRONTEND_URL: http://localhost:8080
+      CORS_ORIGINS: http://localhost:8080
+      COOKIE_SECRET: ${COOKIE_SECRET:-change-me-to-a-long-random-string-of-32-plus-chars}
+      COOKIE_SECURE: "false"
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: advance_suite
+      DB_USER: advance
+      DB_PASSWORD: ${DB_PASSWORD:-advance}
+      RUN_MIGRATIONS: "true"
+      SEED_DEMO: ${SEED_DEMO:-true}
+    volumes:
+      - advance-suite-public:/app/public
+
+  client:
+    build: ./client
+    container_name: advance-suite-client
+    depends_on:
+      - server
+    ports:
+      - "8080:80"
+
+volumes:
+  advance-suite-db:
+  advance-suite-public:
