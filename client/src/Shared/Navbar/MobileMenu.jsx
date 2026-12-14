@@ -9,6 +9,8 @@ import { useGetCategoriesQuery, useGetCollectionsQuery } from "@/features/Catalo
 import { selectMobileMenuOpen, setMobileMenuOpen } from "@/features/UI/uiSlice";
 import { categoryPath, collectionPath, PRIMARY_LINKS } from "@/utils/navigation";
 
+const [wholesale, ...otherLinks] = PRIMARY_LINKS;
+
 const subLink = "flex items-baseline justify-between py-2 text-base text-ink hover:text-accent";
 
 /** The menu button and slide-in panel used below the desktop breakpoint. Closes itself whenever the page changes. */
@@ -41,16 +43,22 @@ export default function MobileMenu() {
 			data-testid="mobile-menu"
 		>
 			<nav aria-label="Main" className="px-6 pb-10">
+				<Link
+					to={wholesale.to}
+					className="block border-b border-line py-5 text-sm font-medium uppercase tracking-[0.12em] hover:text-accent"
+				>
+					{wholesale.label}
+				</Link>
 				<Accordion
 					items={[
 						{
-							value: "shop",
-							title: "Shop",
+							value: "ready-to-wear",
+							title: "Ready to Wear",
 							content: (
 								<ul>
 									<li>
 										<Link to="/products" className={subLink}>
-											Shop everything
+											All ready to wear
 										</Link>
 									</li>
 									{(categories.data ?? []).map((c) => (
@@ -82,7 +90,7 @@ export default function MobileMenu() {
 					]}
 				/>
 				<ul className="mt-2">
-					{PRIMARY_LINKS.map((l) => (
+					{otherLinks.map((l) => (
 						<li key={l.to} className="border-b border-line">
 							<Link
 								to={l.to}

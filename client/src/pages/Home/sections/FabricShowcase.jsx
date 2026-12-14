@@ -22,7 +22,7 @@ export default function FabricShowcase() {
 					id="home-fabrics"
 					eyebrow="The cloth"
 					title="From the fabric library"
-					description="Every garment starts with the cloth. These are the ones our customers come back to."
+					description="Every garment, wholesale or ready to wear, starts with the cloth. These are the most used in the catalogue."
 					action={
 						<Button to="/fabrics" variant="link">
 							Explore all fabrics

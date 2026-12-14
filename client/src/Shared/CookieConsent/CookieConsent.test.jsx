@@ -5,10 +5,10 @@ import { renderWithProviders } from "@/test/renderWithProviders";
 import CookieConsent, { COOKIE_NOTICE_KEY } from "./CookieConsent";
 
 describe("CookieConsent", () => {
-	it("shows the notice with a link to the privacy policy", () => {
+	it("shows the notice with a link to what the site stores", () => {
 		renderWithProviders(<CookieConsent />);
 		expect(screen.getByRole("region", { name: "Cookie notice" })).toBeInTheDocument();
-		expect(screen.getByRole("link", { name: "Privacy policy" })).toHaveAttribute("href", "/privacy");
+		expect(screen.getByRole("link", { name: "What it stores" })).toHaveAttribute("href", "/about#privacy");
 	});
 
 	it("hides once dismissed and stays hidden after a reload", async () => {

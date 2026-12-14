@@ -53,6 +53,7 @@ const envSchema = z.object({
 	GUEST_COOKIE_DAYS: z.coerce.number().int().positive().default(180),
 
 	CURRENCY: z.string().length(3).default("USD"),
+	RATE_LIMIT_GLOBAL_MAX: z.preprocess((v) => (v === "" ? undefined : v), z.coerce.number().int().positive().optional()),
 	REVIEWS_AUTO_APPROVE: bool(true),
 	SHOP_EMAIL: z.string().email().default("shop@advancesuite.test"),
 
@@ -112,6 +113,8 @@ const configs = {
 		guestMaxAgeMs: env.GUEST_COOKIE_DAYS * 24 * 60 * 60 * 1000,
 	},
 	CURRENCY: env.CURRENCY,
+	//? a developer or the e2e suite clicks far faster than a visitor; production keeps the strict default
+	RATE_LIMIT_GLOBAL_MAX: env.RATE_LIMIT_GLOBAL_MAX ?? (env.NODE_ENV === "production" ? 300 : 3000),
 	REVIEWS_AUTO_APPROVE: env.REVIEWS_AUTO_APPROVE,
 	SHOP_EMAIL: env.SHOP_EMAIL,
 	MAIL: {

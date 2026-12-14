@@ -25,7 +25,7 @@ export default function PriceTag({ price, compareAtPrice, currency = "USD", from
 			{onSale ? (
 				<>
 					<span className="sr-only">{`Sale price ${now}, was ${formatMoney(compareAtPrice, currency)}`}</span>
-					<span aria-hidden="true" className="font-medium text-accent">
+					<span aria-hidden="true" className="font-medium text-sale">
 						{from && "From "}
 						{now}
 					</span>

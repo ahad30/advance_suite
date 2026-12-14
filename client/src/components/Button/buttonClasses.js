@@ -1,11 +1,12 @@
 import { cn } from "@/utils/helpers";
 
-/** @typedef {"primary" | "accent" | "outline" | "inverse" | "ghost" | "link"} ButtonVariant */
+/** @typedef {"primary" | "accent" | "light" | "outline" | "inverse" | "ghost" | "link"} ButtonVariant */
 /** @typedef {"sm" | "md" | "lg"} ButtonSize */
 
 const VARIANTS = {
 	primary: "bg-ink text-bg hover:bg-accent",
 	accent: "bg-accent text-accent-ink hover:bg-ink hover:text-bg",
+	light: "bg-bg text-ink hover:bg-surface-2",
 	outline: "border border-ink text-ink hover:bg-ink hover:text-bg",
 	//? outline for dark backgrounds; a variant because cn() cannot override text-ink from outside
 	inverse: "border border-bg text-bg hover:bg-bg hover:text-ink",

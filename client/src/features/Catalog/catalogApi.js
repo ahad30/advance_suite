@@ -57,10 +57,17 @@ const catalogApi = apiSlice.injectEndpoints({
 			/** @param {import("@/features/API/apiSlice").ApiEnvelope<Fabric[]>} response */
 			transformResponse: (response) => ({ rows: response.data, meta: response.meta }),
 		}),
+
+		/** GET /api/fabrics/:slug */
+		getFabric: builder.query({ query: (slug) => `/fabrics/${encodeURIComponent(slug)}`, transformResponse: unwrap }),
+
+		/** GET /api/collections/:slug */
+		getCollection: builder.query({ query: (slug) => `/collections/${encodeURIComponent(slug)}`, transformResponse: unwrap }),
 	}),
 });
 
-export const { useGetCategoriesQuery, useGetCollectionsQuery, useGetFabricsQuery } = catalogApi;
+export const { useGetCategoriesQuery, useGetCollectionsQuery, useGetFabricsQuery, useGetFabricQuery, useGetCollectionQuery } =
+	catalogApi;
 
 /** The fabric page the mega menu and the home showcase share, so both read one cached request. */
 export const FABRIC_PREVIEW_PARAMS = { limit: 12 };

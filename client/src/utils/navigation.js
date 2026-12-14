@@ -1,51 +1,46 @@
-//* Every storefront link in one place, matching the route map in PHASE1_PLAN.md §4. Pages arrive milestone by milestone.
+//* Every storefront link in one place. Only pages that exist are linked; docs/ROADMAP.md says when the rest arrive.
 
 /** @typedef {{ label: string, to: string }} NavLink */
+/** @typedef {NavLink | { label: string, menu: "ready-to-wear" }} NavItem */
 
-/** Top-level links next to the "Shop" mega menu. @type {NavLink[]} */
-export const PRIMARY_LINKS = [
+/** Header navigation, in order. The item with `menu` opens the Ready to Wear panel instead of linking. @type {NavItem[]} */
+export const NAV_ITEMS = [
+	{ label: "Wholesale", to: "/wholesale" },
+	{ label: "Ready to Wear", menu: "ready-to-wear" },
 	{ label: "Made to Measure", to: "/made-to-measure" },
 	{ label: "Fabrics", to: "/fabrics" },
-	{ label: "Bulk Orders", to: "/bulk-orders" },
-	{ label: "Journal", to: "/journal" },
+	{ label: "Private Label", to: "/private-label" },
+	{ label: "About", to: "/about" },
 ];
+
+/** The plain links of NAV_ITEMS, for the mobile menu. @type {NavLink[]} */
+export const PRIMARY_LINKS = /** @type {NavLink[]} */ (NAV_ITEMS.filter((i) => "to" in i));
 
 /** @type {{ title: string, links: NavLink[] }[]} */
 export const FOOTER_COLUMNS = [
 	{
+		title: "Wholesale",
+		links: [
+			{ label: "Wholesale tailoring", to: "/wholesale" },
+			{ label: "Private label", to: "/private-label" },
+			{ label: "Fabric library", to: "/fabrics" },
+		],
+	},
+	{
 		title: "Shop",
 		links: [
-			{ label: "All products", to: "/products" },
+			{ label: "Ready to wear", to: "/products" },
 			{ label: "New arrivals", to: "/products?isNew=1" },
 			{ label: "Made to measure", to: "/made-to-measure" },
-			{ label: "Fabric library", to: "/fabrics" },
-			{ label: "Bulk orders", to: "/bulk-orders" },
 		],
 	},
 	{
 		title: "About",
 		links: [
-			{ label: "Our story", to: "/our-story" },
-			{ label: "Journal", to: "/journal" },
-			{ label: "Contact", to: "/contact" },
+			{ label: "About this prototype", to: "/about" },
+			{ label: "Data and cookies", to: "/about#privacy" },
 		],
 	},
-	{
-		title: "Help",
-		links: [
-			{ label: "FAQ", to: "/faq" },
-			{ label: "Size guide", to: "/size-guide" },
-			{ label: "Shipping", to: "/shipping" },
-			{ label: "Returns", to: "/returns" },
-			{ label: "Track an order", to: "/order/track" },
-		],
-	},
-];
-
-/** @type {NavLink[]} */
-export const LEGAL_LINKS = [
-	{ label: "Privacy", to: "/privacy" },
-	{ label: "Terms", to: "/terms" },
 ];
 
 /**
@@ -60,6 +55,7 @@ export const SOCIAL_LINKS = [
 	{ label: "YouTube", href: import.meta.env.VITE_SOCIAL_YOUTUBE },
 ].filter((s) => typeof s.href === "string" && /^https:\/\//.test(s.href));
 
+export const productPath = (slug) => `/products/${slug}`;
 export const categoryPath = (slug) => `/category/${slug}`;
 export const collectionPath = (slug) => `/collections/${slug}`;
 export const fabricPath = (slug) => `/fabrics/${slug}`;

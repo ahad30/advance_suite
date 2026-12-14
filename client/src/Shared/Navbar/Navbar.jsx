@@ -1,14 +1,15 @@
-import { Heart, Search, ShoppingBag } from "lucide-react";
+import { Search } from "lucide-react";
 import { Link } from "react-router-dom";
 import IconButton from "@/components/IconButton/IconButton";
 import useScrolled from "@/Hooks/useScrolled";
+import { buttonClasses } from "@/components/Button/buttonClasses";
 import { cn } from "@/utils/helpers";
 import MegaMenu from "./MegaMenu";
 import MobileMenu from "./MobileMenu";
 
 /**
  * The sticky site header. It shrinks from 80px to 64px once the page scrolls, and gains a border so it separates
- * from the content beneath. Search, wishlist and cart counts arrive with milestone (e); search opens the shop until then.
+ * from the content beneath. Search opens the ready-to-wear catalogue; cart and wishlist arrive with retail milestone (e).
  */
 export default function Navbar() {
 	const scrolled = useScrolled();
@@ -41,15 +42,22 @@ export default function Navbar() {
 					<MegaMenu />
 				</div>
 				<div className="flex items-center justify-end">
-					<IconButton label="Search" to="/products" icon={<Search className="size-5" />} data-testid="header-search" />
 					<IconButton
-						label="Wishlist"
-						to="/wishlist"
-						icon={<Heart className="size-5" />}
+						label="Search ready to wear"
+						to="/products"
+						icon={<Search className="size-5" />}
 						className="hidden sm:inline-flex"
-						data-testid="header-wishlist"
+						data-testid="header-search"
 					/>
-					<IconButton label="Cart" to="/cart" icon={<ShoppingBag className="size-5" />} data-testid="header-cart" />
+					<Link
+						to="/wholesale#quote"
+						aria-label="Request a quote"
+						className={buttonClasses({ size: "sm" })}
+						data-testid="header-quote"
+					>
+						<span className="sm:hidden">Quote</span>
+						<span className="hidden sm:inline">Request a quote</span>
+					</Link>
 				</div>
 			</div>
 		</header>

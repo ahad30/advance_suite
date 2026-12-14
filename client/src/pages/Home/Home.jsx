@@ -1,31 +1,32 @@
 import { Helmet } from "react-helmet-async";
+import QuoteCta from "@/Shared/QuoteCta/QuoteCta";
 import CategoryTiles from "./sections/CategoryTiles";
 import FabricShowcase from "./sections/FabricShowcase";
 import FeaturedCollections from "./sections/FeaturedCollections";
 import Hero from "./sections/Hero";
 import MadeToMeasureStory from "./sections/MadeToMeasureStory";
-import TrustBadges from "./sections/TrustBadges";
+import Pathways from "./sections/Pathways";
+import WholesaleProcess from "./sections/WholesaleProcess";
 
-/**
- * The home page. "New Arrivals" joins in milestone (d) with the product card; the journal teaser,
- * reviews and newsletter join in (g) with their APIs.
- */
+/** The home page: wholesale first, then the ready-to-wear line, cloth and made to measure. */
 export default function Home() {
 	return (
 		<>
 			<Helmet>
-				<title>Advance Suite | Tailoring and made-to-measure</title>
+				<title>Advance Suite | Wholesale and ready-to-wear tailoring</title>
 				<meta
 					name="description"
-					content="Tailored jackets, suits and made-to-measure, cut from cloth chosen for how it wears. Free alterations and easy returns."
+					content="Wholesale, private-label and ready-to-wear tailoring. An independent SaihanLabs demonstration prototype."
 				/>
 			</Helmet>
 			<Hero />
+			<Pathways />
+			<WholesaleProcess />
+			<FabricShowcase />
 			<CategoryTiles />
 			<FeaturedCollections />
 			<MadeToMeasureStory />
-			<FabricShowcase />
-			<TrustBadges />
+			<QuoteCta />
 		</>
 	);
 }

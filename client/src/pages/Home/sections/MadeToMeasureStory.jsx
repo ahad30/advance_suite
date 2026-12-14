@@ -4,10 +4,10 @@ import Reveal from "@/components/Reveal/Reveal";
 const STEPS = [
 	{ title: "Choose the cloth", text: "Pick from the fabric library, with weights and weaves for every season." },
 	{ title: "Shape the style", text: "Lapels, buttons, vents, pockets and lining, each shown as you choose." },
-	{ title: "Send your measurements", text: "Measure at home with our guide, or book a fitting with a tailor." },
+	{ title: "Send your measurements", text: "Measure at home with a step-by-step guide, in centimetres or inches." },
 ];
 
-/** The made-to-measure story: three steps and the way into the configurator. */
+/** The made-to-measure story: three steps and the way to the made-to-measure page. */
 export default function MadeToMeasureStory() {
 	return (
 		<section aria-labelledby="home-mtm" className="container-page section-y" data-testid="home-mtm">
@@ -18,11 +18,11 @@ export default function MadeToMeasureStory() {
 						A suit drafted for one person: you.
 					</h2>
 					<p className="mt-6 text-base text-ink-muted">
-						Our made-to-measure service starts from your measurements, not a size chart. Every suit is cut
-						individually and arrives with a free first alteration.
+						Made to measure starts from your measurements, not a size chart, and each suit is cut individually. The
+						online configurator is on the retail roadmap for this prototype.
 					</p>
 					<Button to="/made-to-measure" variant="primary" size="lg" className="mt-10">
-						Start your suit
+						How made to measure works
 					</Button>
 				</Reveal>
 				<ol className="grid gap-px bg-line lg:col-span-7">

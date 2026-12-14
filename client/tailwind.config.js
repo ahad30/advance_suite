@@ -18,6 +18,7 @@ export default {
 				accent: v("accent"),
 				"accent-ink": v("accent-ink"),
 				brass: v("brass"),
+				sale: v("sale"),
 				success: v("success"),
 				warning: v("warning"),
 				danger: v("danger"),

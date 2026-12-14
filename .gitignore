@@ -15,3 +15,8 @@ server/public/uploads/*
 !server/public/uploads/.gitkeep
 server/public/storage/*
 !server/public/storage/.gitkeep
+
+# Playwright output
+client/test-results/
+client/playwright-report/
+client/blob-report/

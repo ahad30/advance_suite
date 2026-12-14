@@ -4,7 +4,7 @@ import { cn } from "@/utils/helpers";
 
 const TONES = {
 	new: "bg-ink text-bg",
-	sale: "bg-accent text-accent-ink",
+	sale: "bg-sale text-white",
 	low_stock: "bg-warning/15 text-warning",
 	sold_out: "bg-surface-2 text-ink-muted",
 	neutral: "border border-line text-ink",

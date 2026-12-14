@@ -5,8 +5,7 @@ import useLocalStorageState from "@/Hooks/useLocalStorageState";
 export const COOKIE_NOTICE_KEY = "as-cookie-notice";
 
 /**
- * A notice, not a consent form: the site sets one essential cookie (the guest cart) and nothing for tracking,
- * so there is nothing to opt into. Remembered once dismissed. It never takes focus away from the page.
+ * A notice, not a consent form: the site sets no tracking or advertising cookies, so there is nothing to opt into. Remembered once dismissed. It never takes focus away from the page.
  */
 export default function CookieConsent() {
 	const [dismissed, setDismissed] = useLocalStorageState(COOKIE_NOTICE_KEY, false);
@@ -18,9 +17,9 @@ export default function CookieConsent() {
 			data-testid="cookie-notice"
 		>
 			<p className="text-sm leading-relaxed">
-				We use one essential cookie to keep your cart and wishlist together. No tracking or advertising cookies.{" "}
-				<Link to="/privacy" className="underline underline-offset-4">
-					Privacy policy
+				This demonstration site sets no tracking or advertising cookies.{" "}
+				<Link to="/about#privacy" className="underline underline-offset-4">
+					What it stores
 				</Link>
 			</p>
 			<Button

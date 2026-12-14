@@ -34,7 +34,7 @@ export default [
 		languageOptions: { globals: { ...globals.browser, ...globals.vitest } },
 	},
 	{
-		files: ["*.config.js"],
+		files: ["*.config.js", "e2e/**"],
 		languageOptions: { globals: { ...globals.node } },
 	},
 ];

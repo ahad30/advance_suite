@@ -17,7 +17,7 @@ export default function CategoryTiles() {
 		<section aria-labelledby="home-categories" className="container-page section-y" aria-busy={isLoading}>
 			<SectionHeading
 				id="home-categories"
-				eyebrow="The wardrobe"
+				eyebrow="Ready to wear"
 				title="Shop by category"
 				action={
 					<Button to="/products" variant="link">

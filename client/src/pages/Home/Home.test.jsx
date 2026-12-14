@@ -8,12 +8,22 @@ import Home from "./Home";
 afterEach(() => vi.unstubAllGlobals());
 
 describe("Home", () => {
-	it("leads with the headline and the two main ways in", () => {
+	it("leads with wholesale, then offers the ready-to-wear line", () => {
 		stubApi();
 		renderWithProviders(<Home />);
-		expect(screen.getByRole("heading", { level: 1, name: "Tailoring, cut with quiet intent." })).toBeInTheDocument();
+		expect(screen.getByRole("heading", { level: 1, name: /Tailored menswear for retailers/ })).toBeInTheDocument();
+		expect(screen.getByTestId("hero-quote")).toHaveAttribute("href", "/wholesale#quote");
 		expect(screen.getByTestId("hero-shop")).toHaveAttribute("href", "/products");
-		expect(screen.getByTestId("hero-mtm")).toHaveAttribute("href", "/made-to-measure");
+		expect(screen.getByTestId("home-path-wholesale")).toHaveAttribute("href", "/wholesale");
+		expect(screen.getByTestId("home-path-retail")).toHaveAttribute("href", "/products");
+		expect(within(screen.getByTestId("home-process")).getAllByRole("listitem")).toHaveLength(5);
+		expect(screen.getByTestId("quote-cta-request")).toHaveAttribute("href", "/wholesale#quote");
+	});
+
+	it("makes no delivery, returns or alteration promises", () => {
+		stubApi();
+		const { container } = renderWithProviders(<Home />);
+		expect(container).not.toHaveTextContent(/free shipping|free alteration|alterations on us|easy returns|within 30 days/i);
 	});
 
 	it("fills the sections from the API", async () => {
@@ -32,10 +42,9 @@ describe("Home", () => {
 		const fabrics = await screen.findAllByTestId(/^home-fabric-/);
 		//? most-used fabric first
 		expect(fabrics.map((f) => f.dataset.testid)).toEqual(["home-fabric-charcoal-flannel", "home-fabric-navy-twill"]);
-		expect(await screen.findByText("On orders over $300.")).toBeInTheDocument();
 
 		const paths = fetchMock.mock.calls.map(([req]) => new URL(/** @type {Request} */ (req).url).pathname);
-		expect(new Set(paths)).toEqual(new Set(["/api/categories", "/api/collections", "/api/fabrics", "/api/settings/public"]));
+		expect(new Set(paths)).toEqual(new Set(["/api/categories", "/api/collections", "/api/fabrics"]));
 	});
 
 	it("offers a retry when categories fail, and hides sections with nothing to show", async () => {

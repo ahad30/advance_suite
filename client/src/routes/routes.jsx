@@ -8,8 +8,7 @@ import ErrorPage, { NotFound } from "@/Shared/ErrorPage/ErrorPage";
  */
 const page = (load) => () => load().then((m) => ({ Component: m.default }));
 
-//* Each milestone adds its pages here. CheckoutLayout and ContentLayout get their routes in (f) and (g);
-//* account and dashboard routes go inside <RequireAuth> in Phase 2/3.
+//* Each milestone adds its pages here (docs/ROADMAP.md). Owner and portal routes arrive in W2 and W3.
 export const routeConfig = [
 	{
 		path: "/",
@@ -21,6 +20,16 @@ export const routeConfig = [
 				errorElement: <ErrorPage />,
 				children: [
 					{ index: true, lazy: page(() => import("@/pages/Home/Home")) },
+					{ path: "wholesale", lazy: page(() => import("@/pages/Wholesale/Wholesale")) },
+					{ path: "private-label", lazy: page(() => import("@/pages/PrivateLabel/PrivateLabel")) },
+					{ path: "about", lazy: page(() => import("@/pages/About/About")) },
+					{ path: "made-to-measure", lazy: page(() => import("@/pages/MadeToMeasure/MadeToMeasure")) },
+					{ path: "fabrics", lazy: page(() => import("@/pages/Fabrics/Fabrics")) },
+					{ path: "fabrics/:slug", lazy: page(() => import("@/pages/Fabrics/FabricDetail")) },
+					{ path: "products", lazy: page(() => import("@/pages/Products/Products")) },
+					{ path: "products/:slug", lazy: page(() => import("@/pages/ProductDetail/ProductDetail")) },
+					{ path: "category/:slug", lazy: page(() => import("@/pages/Products/Products")) },
+					{ path: "collections/:slug", lazy: page(() => import("@/pages/Products/Products")) },
 					{ path: "*", element: <NotFound /> },
 				],
 			},

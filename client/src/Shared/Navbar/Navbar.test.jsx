@@ -19,13 +19,29 @@ const scrollTo = async (y) => {
 };
 
 describe("Navbar", () => {
-	it("links the logo home and the icons to search, wishlist and cart", () => {
+	it("links the logo home, search to the catalogue and the quote button to the wholesale request", () => {
 		stubApi();
 		renderWithProviders(<Navbar />);
 		expect(screen.getByTestId("header-logo")).toHaveAttribute("href", "/");
-		expect(screen.getByRole("link", { name: "Search" })).toHaveAttribute("href", "/products");
-		expect(screen.getByRole("link", { name: "Wishlist" })).toHaveAttribute("href", "/wishlist");
-		expect(screen.getByRole("link", { name: "Cart" })).toHaveAttribute("href", "/cart");
+		expect(screen.getByRole("link", { name: "Search ready to wear" })).toHaveAttribute("href", "/products");
+		expect(screen.getByTestId("header-quote")).toHaveAttribute("href", "/wholesale#quote");
+		//? cart and wishlist pages arrive with retail milestone (e); until then the header must not link to them
+		expect(screen.queryByRole("link", { name: "Wishlist" })).not.toBeInTheDocument();
+		expect(screen.queryByRole("link", { name: "Cart" })).not.toBeInTheDocument();
+	});
+
+	it("lists the main sections in wholesale-first order", () => {
+		stubApi();
+		renderWithProviders(<Navbar />);
+		const items = within(screen.getByTestId("mega-menu")).getAllByRole("listitem");
+		expect(items.map((li) => li.textContent)).toEqual([
+			"Wholesale",
+			"Ready to Wear",
+			"Made to Measure",
+			"Fabrics",
+			"Private Label",
+			"About",
+		]);
 	});
 
 	it("shrinks once the page scrolls and grows back at the top", async () => {
@@ -49,7 +65,7 @@ describe("MegaMenu", () => {
 		stubApi();
 		const user = userEvent.setup();
 		renderWithProviders(<Navbar />);
-		const shop = screen.getByTestId("mega-menu-shop");
+		const shop = screen.getByTestId("mega-menu-rtw");
 
 		shop.focus();
 		await user.keyboard("{Enter}");
@@ -67,14 +83,17 @@ describe("MegaMenu", () => {
 			"href",
 			"/fabrics/charcoal-flannel",
 		);
-		expect(screen.getByRole("link", { name: /Start your suit/ })).toHaveAttribute("href", "/made-to-measure");
+		expect(within(screen.getByTestId("mega-menu")).getByRole("link", { name: /Request a quote/ })).toHaveAttribute(
+			"href",
+			"/wholesale#quote",
+		);
 	});
 
-	it("closes on Esc and returns focus to Shop", async () => {
+	it("closes on Esc and returns focus to Ready to Wear", async () => {
 		stubApi();
 		const user = userEvent.setup();
 		renderWithProviders(<Navbar />);
-		const shop = screen.getByTestId("mega-menu-shop");
+		const shop = screen.getByTestId("mega-menu-rtw");
 		shop.focus();
 		await user.keyboard("{Enter}");
 		await screen.findByTestId("mega-menu-category-solids");
@@ -90,10 +109,12 @@ describe("MegaMenu", () => {
 		const user = userEvent.setup();
 		renderWithProviders(<Navbar />);
 		const menu = screen.getByTestId("mega-menu");
-		screen.getByTestId("mega-menu-shop").focus();
+		screen.getByTestId("mega-menu-rtw").focus();
 
 		await user.keyboard("{ArrowRight}");
 		expect(within(menu).getByRole("link", { name: "Made to Measure" })).toHaveFocus();
+		await user.keyboard("{ArrowLeft}{ArrowLeft}");
+		expect(within(menu).getByRole("link", { name: "Wholesale" })).toHaveFocus();
 	});
 });
 
@@ -106,7 +127,8 @@ describe("MobileMenu", () => {
 
 		await user.click(open);
 		const dialog = screen.getByRole("dialog", { name: "Menu" });
-		await user.click(within(dialog).getByRole("button", { name: "Shop" }));
+		expect(within(dialog).getAllByRole("link")[0]).toHaveAttribute("href", "/wholesale");
+		await user.click(within(dialog).getByRole("button", { name: "Ready to Wear" }));
 		expect(await within(dialog).findByRole("link", { name: /Dinner Jackets/ })).toHaveAttribute(
 			"href",
 			"/category/dinner-jackets",

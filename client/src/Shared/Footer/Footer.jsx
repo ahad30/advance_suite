@@ -1,11 +1,7 @@
 import { Link } from "react-router-dom";
-import Badge from "@/components/Badge/Badge";
-import { FOOTER_COLUMNS, LEGAL_LINKS, SOCIAL_LINKS } from "@/utils/navigation";
+import { FOOTER_COLUMNS, SOCIAL_LINKS } from "@/utils/navigation";
 
-//? milestone (f) replaces this with the payment methods whose adapter reports itself enabled
-const PAYMENT_BADGES = ["Cash on delivery"];
-
-/** Site footer: link columns, social profiles (when configured), accepted payments, legal links. */
+/** Site footer: link columns, social profiles (when configured) and the prototype statement. */
 export default function Footer() {
 	const year = new Date().getFullYear();
 	return (
@@ -16,7 +12,8 @@ export default function Footer() {
 						Advance Suite
 					</Link>
 					<p className="mt-4 max-w-xs text-sm text-ink-muted">
-						Jackets, suits and made-to-measure tailoring, cut from cloth chosen for how it wears.
+						Wholesale and private-label tailoring for retailers, uniform programmes and events, with a ready-to-wear
+						line alongside.
 					</p>
 					{SOCIAL_LINKS.length > 0 && (
 						<ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2" aria-label="Social media">
@@ -32,7 +29,7 @@ export default function Footer() {
 					)}
 				</div>
 				{FOOTER_COLUMNS.map((col) => (
-					<nav key={col.title} aria-label={col.title} className="md:col-span-2">
+					<nav key={col.title} aria-label={col.title} className="md:col-span-2 md:last:col-span-4">
 						<h2 className="eyebrow mb-5">{col.title}</h2>
 						<ul className="flex flex-col gap-3">
 							{col.links.map((l) => (
@@ -45,31 +42,11 @@ export default function Footer() {
 						</ul>
 					</nav>
 				))}
-				<div className="md:col-span-2">
-					<h2 className="eyebrow mb-5">We accept</h2>
-					<ul className="flex flex-wrap gap-2">
-						{PAYMENT_BADGES.map((p) => (
-							<li key={p}>
-								<Badge>{p}</Badge>
-							</li>
-						))}
-					</ul>
-				</div>
 			</div>
 			<div className="border-t border-line">
 				<div className="container-page flex flex-col gap-4 py-6 text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between">
 					<p>© {year} Advance Suite</p>
-					<nav aria-label="Legal">
-						<ul className="flex gap-6">
-							{LEGAL_LINKS.map((l) => (
-								<li key={l.to}>
-									<Link to={l.to} className="link-underline">
-										{l.label}
-									</Link>
-								</li>
-							))}
-						</ul>
-					</nav>
+					<p>An independent SaihanLabs demonstration prototype. Products, prices and records are fictional.</p>
 				</div>
 			</div>
 		</footer>
