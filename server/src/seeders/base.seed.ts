@@ -21,9 +21,9 @@ export const BASE_SETTINGS: Record<SettingKey, unknown> = {
 	shipping_rates: { standard: 1500, express: 3500 },
 	tax_rate_percent: 0,
 	announcements: [
-		"Free shipping on orders over $300",
-		"Complimentary alterations on every jacket",
-		"Made-to-measure appointments now open",
+		"Wholesale and private-label quotes, by size and quantity",
+		"Explore the fabric library: composition, weight and season for every cloth",
+		"Independent demonstration prototype: all products and prices are fictional",
 	],
 	bulk_tiers: [
 		{ minQty: 10, discountPct: 10 },

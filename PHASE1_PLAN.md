@@ -353,6 +353,8 @@ CSS variables live in `index.css`, and Tailwind reads them in `tailwind.config.j
 
 ## 6. Milestones (each ends runnable, with files changed, commands, how to verify)
 
+> **Superseded order (14 Dec 2026):** milestones (d)–(h) now follow the wholesale milestones W1–W4. See `docs/ROADMAP.md`. The descriptions below still define what (d)–(h) contain.
+
 **(a) Scaffolding, DB, migrations, seeders**
 
 Monorepo skeleton, configs, tooling (ESLint, Prettier, Husky), both Dockerfiles, compose, and both READMEs. Server libs (config, db, logger, mail, storage, app), all models + `0001_init.ts`, and the base and demo seeds. Demo data: 48 products across all 9 categories, 3–5 images and 6–10 variants each, with some stock at 0 and some at 1–3. Also 0–12 reviews per product, 10 fabrics, 4 collections, 6 journal posts and 3 coupons (one valid, one expired, one used up). The client is a Vite shell that shows `/api/health`.

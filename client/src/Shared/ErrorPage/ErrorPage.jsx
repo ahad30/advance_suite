@@ -27,7 +27,7 @@ export function ErrorView({ code, title, message }) {
 				className="mt-10 inline-flex h-12 items-center bg-ink px-8 text-sm font-medium uppercase tracking-[0.14em] text-bg transition-colors duration-150 hover:bg-accent"
 				data-testid="error-page-home"
 			>
-				Back to the shop
+				Back to the home page
 			</Link>
 		</section>
 	);
@@ -39,7 +39,7 @@ export function NotFound() {
 		<ErrorView
 			code={404}
 			title="This page has been moved or never existed"
-			message="Check the address, or start again from the shop."
+			message="Check the address, or start again from the home page."
 		/>
 	);
 }

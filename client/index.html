@@ -3,10 +3,22 @@
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-		<meta name="theme-color" content="#F7F3EC" />
+		<meta name="theme-color" content="#F8F5EE" />
+		<meta name="robots" content="noindex, nofollow" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="preload" href="/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin />
+		<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+		<script>
+			//? applied before first paint so a saved dark theme never flashes light
+			try {
+				if (localStorage.getItem("as-theme") === "dark") document.documentElement.dataset.theme = "dark";
+			} catch (_) {}
+		</script>
 		<title>Advance Suite | Tailoring</title>
-		<meta name="description" content="Tailored jackets, suits and made-to-measure from Advance Suite." />
+		<meta
+			name="description"
+			content="Advance Suite: an independent SaihanLabs demonstration of wholesale and retail tailoring commerce."
+		/>
 	</head>
 	<body>
 		<div id="root"></div>
