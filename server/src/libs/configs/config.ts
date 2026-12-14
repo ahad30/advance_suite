@@ -66,6 +66,7 @@ const envSchema = z.object({
 	MAIL_FROM_NAME: z.string().default("Advance Suite"),
 
 	PUBLIC_DIR: z.string().optional(),
+	PRIVATE_DIR: z.string().optional(),
 	SEED_IMAGES: bool(!isTest),
 	RUN_MIGRATIONS: bool(false),
 	SEED_DEMO: bool(false),
@@ -132,6 +133,12 @@ const configs = {
 		: env.NODE_ENV === "test"
 			? path.join(os.tmpdir(), "advance-suite-test-public")
 			: path.resolve(__dirname, "../../../public"),
+	//? quote attachments live here, never under PUBLIC_DIR, so no static route can serve them
+	PRIVATE_DIR: env.PRIVATE_DIR
+		? path.resolve(env.PRIVATE_DIR)
+		: env.NODE_ENV === "test"
+			? path.join(os.tmpdir(), "advance-suite-test-private")
+			: path.resolve(__dirname, "../../../storage/private"),
 	SEED_IMAGES: env.SEED_IMAGES,
 	RUN_MIGRATIONS: env.RUN_MIGRATIONS,
 	SEED_DEMO: env.SEED_DEMO,

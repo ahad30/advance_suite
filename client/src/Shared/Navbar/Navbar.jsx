@@ -50,7 +50,7 @@ export default function Navbar() {
 						data-testid="header-search"
 					/>
 					<Link
-						to="/wholesale#quote"
+						to="/quote"
 						aria-label="Request a quote"
 						className={buttonClasses({ size: "sm" })}
 						data-testid="header-quote"

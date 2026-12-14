@@ -12,12 +12,12 @@ describe("Home", () => {
 		stubApi();
 		renderWithProviders(<Home />);
 		expect(screen.getByRole("heading", { level: 1, name: /Tailored menswear for retailers/ })).toBeInTheDocument();
-		expect(screen.getByTestId("hero-quote")).toHaveAttribute("href", "/wholesale#quote");
+		expect(screen.getByTestId("hero-quote")).toHaveAttribute("href", "/quote");
 		expect(screen.getByTestId("hero-shop")).toHaveAttribute("href", "/products");
 		expect(screen.getByTestId("home-path-wholesale")).toHaveAttribute("href", "/wholesale");
 		expect(screen.getByTestId("home-path-retail")).toHaveAttribute("href", "/products");
 		expect(within(screen.getByTestId("home-process")).getAllByRole("listitem")).toHaveLength(5);
-		expect(screen.getByTestId("quote-cta-request")).toHaveAttribute("href", "/wholesale#quote");
+		expect(screen.getByTestId("quote-cta-request")).toHaveAttribute("href", "/quote");
 	});
 
 	it("makes no delivery, returns or alteration promises", () => {

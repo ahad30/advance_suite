@@ -237,7 +237,12 @@ export default function ProductDetail() {
 							<p className="mt-1 text-sm text-ink-muted">
 								This style can be quoted in quantity, by size, in your choice of cloth.
 							</p>
-							<Button to="/wholesale#quote" variant="accent" className="mt-4" data-testid="product-wholesale">
+							<Button
+								to={`/quote?product=${encodeURIComponent(product.slug)}`}
+								variant="accent"
+								className="mt-4"
+								data-testid="product-wholesale"
+							>
 								Request a wholesale quote
 							</Button>
 						</div>

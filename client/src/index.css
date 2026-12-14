@@ -34,6 +34,16 @@
 
 /* Design tokens: space-separated RGB so Tailwind can apply opacity (bg-ink/60). Palette: navy, ivory, charcoal, brass; burgundy only for sale. */
 @layer base {
+	/* quick taps on neighbouring controls must not trigger double-tap zoom; pinch zoom still works */
+	a,
+	button,
+	label,
+	input,
+	select,
+	textarea {
+		touch-action: manipulation;
+	}
+
 	:root {
 		--color-bg: 248 245 238;
 		--color-surface: 240 235 224;
@@ -109,5 +119,15 @@
 
 	.section-y {
 		@apply py-16 md:py-24 lg:py-32;
+	}
+}
+
+/* Lift the back-to-top button above a page's fixed bottom bar */
+body:has([data-bottom-bar="always"]) [data-testid="back-to-top"] {
+	bottom: 6rem;
+}
+@media (max-width: 1023px) {
+	body:has([data-bottom-bar="mobile"]) [data-testid="back-to-top"] {
+		bottom: 6rem;
 	}
 }

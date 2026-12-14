@@ -15,6 +15,7 @@ server/public/uploads/*
 !server/public/uploads/.gitkeep
 server/public/storage/*
 !server/public/storage/.gitkeep
+server/storage/
 
 # Playwright output
 client/test-results/

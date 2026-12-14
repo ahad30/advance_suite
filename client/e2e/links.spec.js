@@ -1,7 +1,18 @@
 import { expect, test } from "./fixtures";
 
 //? the pages a visitor reaches first; every internal link on them must open a real page
-const START_PAGES = ["/", "/wholesale", "/products", "/fabrics", "/about", "/private-label", "/made-to-measure"];
+const START_PAGES = [
+	"/",
+	"/wholesale",
+	"/products",
+	"/fabrics",
+	"/about",
+	"/private-label",
+	"/made-to-measure",
+	"/demo",
+	"/suit-studio",
+	"/quote",
+];
 
 const NOT_FOUND = /moved or never existed/i;
 

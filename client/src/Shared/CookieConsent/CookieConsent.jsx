@@ -17,7 +17,8 @@ export default function CookieConsent() {
 			data-testid="cookie-notice"
 		>
 			<p className="text-sm leading-relaxed">
-				This demonstration site sets no tracking or advertising cookies.{" "}
+				This demonstration site sets no tracking or advertising cookies. One functional cookie keeps a saved quote request
+				linked to this browser.{" "}
 				<Link to="/about#privacy" className="underline underline-offset-4">
 					What it stores
 				</Link>

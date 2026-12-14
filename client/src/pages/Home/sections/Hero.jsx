@@ -26,7 +26,7 @@ export default function Hero() {
 						your label. Single pieces are available from the ready-to-wear line.
 					</p>
 					<div className="mt-10 flex flex-wrap gap-4">
-						<Button to="/wholesale#quote" variant="light" size="lg" data-testid="hero-quote">
+						<Button to="/quote" variant="light" size="lg" data-testid="hero-quote">
 							Request a wholesale quote
 						</Button>
 						<Button to="/products" variant="inverse" size="lg" data-testid="hero-shop">
