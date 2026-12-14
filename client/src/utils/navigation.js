@@ -24,6 +24,8 @@ export const FOOTER_COLUMNS = [
 			{ label: "Wholesale tailoring", to: "/wholesale" },
 			{ label: "Private label", to: "/private-label" },
 			{ label: "Fabric library", to: "/fabrics" },
+			{ label: "Suit Studio", to: "/suit-studio" },
+			{ label: "Request a quote", to: "/quote" },
 		],
 	},
 	{
@@ -38,6 +40,7 @@ export const FOOTER_COLUMNS = [
 		title: "About",
 		links: [
 			{ label: "About this prototype", to: "/about" },
+			{ label: "Guided demo", to: "/demo" },
 			{ label: "Data and cookies", to: "/about#privacy" },
 		],
 	},

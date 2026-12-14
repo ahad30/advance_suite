@@ -18,7 +18,7 @@ export default function QuoteCta({
 					<p className="mt-4 text-base opacity-85">{text}</p>
 				</div>
 				<div className="flex shrink-0 flex-wrap gap-4">
-					<Button to="/wholesale#quote" variant="light" size="lg" data-testid="quote-cta-request">
+					<Button to="/quote" variant="light" size="lg" data-testid="quote-cta-request">
 						Request a quote
 					</Button>
 					<Button to="/fabrics" variant="inverse" size="lg">

@@ -5,7 +5,6 @@ import SectionHeading from "@/components/SectionHeading/SectionHeading";
 import { CUSTOMISATION_OPTIONS, ILLUSTRATIVE_NOTE, WHOLESALE_SEGMENTS, WHOLESALE_STEPS } from "@/content/wholesale";
 import { useGetCategoriesQuery } from "@/features/Catalog/catalogApi";
 import useScrollToHash from "@/Hooks/useScrollToHash";
-import DemoNotice from "@/Shared/DemoNotice/DemoNotice";
 import FeatureList from "@/Shared/FeatureList/FeatureList";
 import PageHeader from "@/Shared/PageHeader/PageHeader";
 import ProcessSteps from "@/Shared/ProcessSteps/ProcessSteps";
@@ -136,14 +135,21 @@ export default function Wholesale() {
 								</li>
 							))}
 						</ul>
-						<DemoNotice
-							title="The quote builder opens in the next prototype release"
-							className="mt-10"
-							data-testid="wholesale-quote-notice"
-						>
-							It is being built with server-side checks for minimum quantities, file type and size limits, and saved
-							drafts. Until then, nothing on this page sends a request.
-						</DemoNotice>
+						<div className="mt-10 flex flex-wrap gap-3" data-testid="wholesale-quote-actions">
+							<Button to="/quote" size="lg" data-testid="wholesale-quote-start">
+								Start a quote request
+							</Button>
+							<Button to="/suit-studio" variant="outline" size="lg">
+								Design in the Suit Studio
+							</Button>
+							<Button to="/quote?type=samples" variant="link">
+								Only need cloth samples?
+							</Button>
+						</div>
+						<p className="mt-4 text-xs text-ink-muted" data-testid="wholesale-quote-notice">
+							Demonstration: requests are stored in this prototype&apos;s own database and no email is sent. Minimum
+							quantities and prices are demonstration values.
+						</p>
 					</div>
 				</div>
 			</section>

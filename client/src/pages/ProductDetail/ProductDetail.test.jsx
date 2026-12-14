@@ -75,7 +75,7 @@ describe("ProductDetail", () => {
 		renderAt("/products/navy-blazer");
 		expect(await screen.findByRole("heading", { level: 1, name: "Navy Blazer" })).toBeInTheDocument();
 		expect(screen.getByText("Cloth:", { selector: "strong" })).toBeInTheDocument();
-		expect(screen.getByTestId("product-wholesale")).toHaveAttribute("href", "/wholesale#quote");
+		expect(screen.getByTestId("product-wholesale")).toHaveAttribute("href", "/quote?product=navy-blazer");
 		expect(screen.getByTestId("product-demo-notice")).toHaveTextContent(/not open in this prototype/);
 	});
 

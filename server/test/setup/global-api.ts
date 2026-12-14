@@ -42,6 +42,7 @@ export default async function setup() {
 	await admin.end();
 
 	fs.rmSync(configs.PUBLIC_DIR, { recursive: true, force: true });
+	fs.rmSync(configs.PRIVATE_DIR, { recursive: true, force: true });
 
 	await sequelize.query("DROP SCHEMA public CASCADE; CREATE SCHEMA public;");
 	await migrator.up();

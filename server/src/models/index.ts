@@ -7,6 +7,14 @@ import { CollectionModel } from "./collection.mod";
 import { ContactMessageModel } from "./contact-message.mod";
 import { CouponModel } from "./coupon.mod";
 import { FabricModel } from "./fabric.mod";
+import {
+	InquiryAttachmentModel,
+	InquiryDraftModel,
+	InquiryEventModel,
+	InquiryLineModel,
+	InquirySampleModel,
+	type SizeBreakdown,
+} from "./inquiry.mod";
 import { JournalPostModel } from "./journal-post.mod";
 import { MeasurementProfileModel, type Measurements } from "./measurement-profile.mod";
 import { MtmRequestModel, type MtmStyle } from "./mtm-request.mod";
@@ -71,6 +79,15 @@ OrderModel.belongsTo(CouponModel, { as: "coupon", foreignKey: "couponId" });
 MtmRequestModel.belongsTo(FabricModel, { as: "fabric", foreignKey: "fabricId" });
 MtmRequestModel.belongsTo(MeasurementProfileModel, { as: "measurementProfile", foreignKey: "measurementProfileId" });
 
+BulkOrderInquiryModel.hasMany(InquiryLineModel, { as: "lines", foreignKey: "inquiryId" });
+InquiryLineModel.belongsTo(BulkOrderInquiryModel, { as: "inquiry", foreignKey: "inquiryId" });
+InquiryLineModel.belongsTo(ProductModel, { as: "product", foreignKey: "productId" });
+InquiryLineModel.belongsTo(FabricModel, { as: "fabric", foreignKey: "fabricId" });
+BulkOrderInquiryModel.hasMany(InquirySampleModel, { as: "samples", foreignKey: "inquiryId" });
+InquirySampleModel.belongsTo(FabricModel, { as: "fabric", foreignKey: "fabricId" });
+BulkOrderInquiryModel.hasMany(InquiryAttachmentModel, { as: "attachments", foreignKey: "inquiryId" });
+BulkOrderInquiryModel.hasMany(InquiryEventModel, { as: "events", foreignKey: "inquiryId" });
+
 export {
 	AddressModel,
 	BulkOrderInquiryModel,
@@ -81,6 +98,11 @@ export {
 	ContactMessageModel,
 	CouponModel,
 	FabricModel,
+	InquiryAttachmentModel,
+	InquiryDraftModel,
+	InquiryEventModel,
+	InquiryLineModel,
+	InquirySampleModel,
 	JournalPostModel,
 	MeasurementProfileModel,
 	MtmRequestModel,
@@ -97,4 +119,4 @@ export {
 	WishlistItemModel,
 	WishlistModel,
 };
-export type { BulkOrderLine, Measurements, MtmStyle, SettingKey };
+export type { BulkOrderLine, Measurements, MtmStyle, SettingKey, SizeBreakdown };

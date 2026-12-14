@@ -15,12 +15,16 @@ const DEMONSTRATES = [
 
 const STORED = [
 	{
-		title: "No cookies yet",
-		text: "When saved quote drafts and the cart arrive, a random identifier in a signed, http-only cookie will link them to your browser. It will hold no personal details.",
+		title: "One functional cookie",
+		text: "When you first save a quote request, a random identifier is set in a signed, http-only cookie (as_guest) so your draft and uploaded files stay linked to this browser and no one else's. It holds no personal details and expires after 180 days.",
 	},
 	{
 		title: "Browser storage",
-		text: "Whether you have dismissed the cookie notice. It stays in your browser and is never sent to the server.",
+		text: "Your quote request in progress, saved Suit Studio designs, favourite cloths and whether you dismissed the cookie notice. They stay in this browser; only the quote draft is also saved to the server.",
+	},
+	{
+		title: "Quote requests",
+		text: "Company and contact details you send are stored with the request in the prototype's own database, used only to answer it, never shown publicly and never added to links. Unsent drafts are deleted after 30 days; files not sent with a request after one day.",
 	},
 	{
 		title: "Nothing else",

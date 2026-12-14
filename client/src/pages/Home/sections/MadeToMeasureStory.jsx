@@ -19,7 +19,7 @@ export default function MadeToMeasureStory() {
 					</h2>
 					<p className="mt-6 text-base text-ink-muted">
 						Made to measure starts from your measurements, not a size chart, and each suit is cut individually. The
-						online configurator is on the retail roadmap for this prototype.
+						cloth and style choices can already be explored in the Suit Studio.
 					</p>
 					<Button to="/made-to-measure" variant="primary" size="lg" className="mt-10">
 						How made to measure works

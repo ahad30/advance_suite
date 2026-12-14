@@ -1,4 +1,5 @@
 import { Helmet } from "react-helmet-async";
+import { Link } from "react-router-dom";
 import Button from "@/components/Button/Button";
 import SectionHeading from "@/components/SectionHeading/SectionHeading";
 import DemoNotice from "@/Shared/DemoNotice/DemoNotice";
@@ -20,7 +21,7 @@ const CHOICES = [
 	{ title: "Lining", text: "Full or half lining, in a contrast colour if you like." },
 ];
 
-/** Made to measure: how it will work. The configurator itself is on the retail roadmap. */
+/** Made to measure: how it will work. Style choices can be explored in the Suit Studio; measuring and ordering one suit online is on the retail roadmap. */
 export default function MadeToMeasure() {
 	return (
 		<>
@@ -51,13 +52,13 @@ export default function MadeToMeasure() {
 				<div className="container-page section-y">
 					<SectionHeading id="mtm-choices" eyebrow="Style choices" title="What you can choose" />
 					<FeatureList items={CHOICES} columns={4} className="mt-12" />
-					<DemoNotice
-						title="The online configurator is on the retail roadmap"
-						className="mt-12"
-						data-testid="mtm-notice"
-					>
-						This page shows how made to measure will work in the prototype. Configuring and ordering a suit online is
-						not available yet.
+					<DemoNotice title="Explore the style in the Suit Studio" className="mt-12" data-testid="mtm-notice">
+						Cloth, lapel, buttons, lining and fit can be tried on an illustration in the{" "}
+						<Link to="/suit-studio" className="link-underline text-ink">
+							Suit Studio
+						</Link>
+						. Taking measurements and ordering a single made-to-measure suit online is not available in this prototype
+						yet.
 					</DemoNotice>
 				</div>
 			</section>

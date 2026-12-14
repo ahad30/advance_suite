@@ -9,6 +9,8 @@ export const SETTING_KEYS = [
 	"announcements",
 	"bulk_tiers",
 	"mtm_pricing",
+	"wholesale_rules",
+	"studio_pricing",
 ] as const;
 export type SettingKey = (typeof SETTING_KEYS)[number];
 

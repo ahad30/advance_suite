@@ -9,13 +9,18 @@ test.describe("W1 storefront", () => {
 		await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
 	});
 
-	test("the home page leads to the wholesale quote section", async ({ page }) => {
+	test("the home page leads to the quote builder", async ({ page }) => {
 		await page.goto("/");
 		await page.getByTestId("hero-quote").click();
-		await expect(page).toHaveURL(/\/wholesale#quote$/);
-		const quote = page.getByTestId("wholesale-quote-section");
-		await expect(quote).toBeInViewport();
+		await expect(page).toHaveURL(/\/quote$/);
+		await expect(page.getByTestId("quote-step-title")).toHaveText("Garments");
+	});
+
+	test("old links to the wholesale quote section still land on it", async ({ page }) => {
+		await page.goto("/wholesale#quote");
+		await expect(page.getByTestId("wholesale-quote-section")).toBeInViewport();
 		await expect(page.getByTestId("wholesale-quote-notice")).toContainText("Demonstration");
+		await expect(page.getByTestId("wholesale-quote-start")).toHaveAttribute("href", "/quote");
 	});
 
 	test("the home page makes no delivery, returns or alteration promises", async ({ page }) => {
@@ -49,7 +54,7 @@ test.describe("W1 storefront", () => {
 		await page.getByTestId("product-size-guide").click();
 		await expect(page.getByRole("dialog", { name: "Jacket sizes" })).toBeVisible();
 		await page.keyboard.press("Escape");
-		await expect(page.getByTestId("product-wholesale")).toHaveAttribute("href", "/wholesale#quote");
+		await expect(page.getByTestId("product-wholesale")).toHaveAttribute("href", "/quote?product=navy-double-breasted-blazer");
 	});
 
 	test("a fabric page lists the pieces made from it", async ({ page }) => {

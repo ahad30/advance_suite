@@ -163,7 +163,7 @@ export default function MegaMenu() {
 											</p>
 										</div>
 										<MenuLink
-											to="/wholesale#quote"
+											to="/quote"
 											className="mt-6 inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.14em] hover:text-accent"
 										>
 											Request a quote <ArrowRight aria-hidden="true" className="size-4" />

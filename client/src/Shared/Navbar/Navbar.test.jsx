@@ -24,7 +24,7 @@ describe("Navbar", () => {
 		renderWithProviders(<Navbar />);
 		expect(screen.getByTestId("header-logo")).toHaveAttribute("href", "/");
 		expect(screen.getByRole("link", { name: "Search ready to wear" })).toHaveAttribute("href", "/products");
-		expect(screen.getByTestId("header-quote")).toHaveAttribute("href", "/wholesale#quote");
+		expect(screen.getByTestId("header-quote")).toHaveAttribute("href", "/quote");
 		//? cart and wishlist pages arrive with retail milestone (e); until then the header must not link to them
 		expect(screen.queryByRole("link", { name: "Wishlist" })).not.toBeInTheDocument();
 		expect(screen.queryByRole("link", { name: "Cart" })).not.toBeInTheDocument();
@@ -85,7 +85,7 @@ describe("MegaMenu", () => {
 		);
 		expect(within(screen.getByTestId("mega-menu")).getByRole("link", { name: /Request a quote/ })).toHaveAttribute(
 			"href",
-			"/wholesale#quote",
+			"/quote",
 		);
 	});
 

@@ -1,5 +1,6 @@
 import "@models/index";
 import { CategoryModel, SettingModel, type SettingKey } from "@models/index";
+import { DEFAULT_BULK_TIERS, DEFAULT_STUDIO_PRICING, DEFAULT_WHOLESALE_RULES } from "@modules/wholesale/rules";
 import { slugify } from "@utils/shared/format";
 
 type Log = (msg: string) => void;
@@ -25,12 +26,7 @@ export const BASE_SETTINGS: Record<SettingKey, unknown> = {
 		"Explore the fabric library: composition, weight and season for every cloth",
 		"Independent demonstration prototype: all products and prices are fictional",
 	],
-	bulk_tiers: [
-		{ minQty: 10, discountPct: 10 },
-		{ minQty: 25, discountPct: 15 },
-		{ minQty: 50, discountPct: 20 },
-		{ minQty: 100, discountPct: 25 },
-	],
+	bulk_tiers: DEFAULT_BULK_TIERS,
 	mtm_pricing: {
 		basePrice: 89500,
 		lining: { "half-canvas-bemberg": 0, "full-silk": 12000, "printed-paisley": 8000 },
@@ -38,6 +34,8 @@ export const BASE_SETTINGS: Record<SettingKey, unknown> = {
 		vents: { none: 0, single: 0, double: 0 },
 		pockets: { flap: 0, jetted: 0, patch: 4500, ticket: 3500 },
 	},
+	wholesale_rules: DEFAULT_WHOLESALE_RULES,
+	studio_pricing: DEFAULT_STUDIO_PRICING,
 };
 
 /** Categories and shop settings every environment needs. Safe to run repeatedly: it only adds what is missing, never overwrites. */
