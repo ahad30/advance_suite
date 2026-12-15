@@ -25,7 +25,7 @@ test.describe("W1 storefront", () => {
 
 	test("the home page makes no delivery, returns or alteration promises", async ({ page }) => {
 		await page.goto("/");
-		await expect(page.getByTestId("quote-cta")).toBeVisible();
+		await expect(page.getByTestId("home-final")).toBeVisible();
 		await expect(page.locator("main")).not.toContainText(
 			/free shipping|free alteration|alterations on us|easy returns|within 30 days/i,
 		);

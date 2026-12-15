@@ -4,7 +4,12 @@ test.describe("smoke", () => {
 	test("home renders its sections from the live API", async ({ page }) => {
 		await page.goto("/");
 		await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-		await expect(page.getByTestId("home-category-solids")).toBeVisible();
+		//? the lower sections are built as they near the screen, so reach the section before its tiles
+		await page.getByTestId("home-occasions").scrollIntoViewIfNeeded();
+		const wedding = page.getByTestId("home-occasion-wedding");
+		await wedding.scrollIntoViewIfNeeded();
+		await expect(wedding).toHaveAttribute("href", "/collections/the-wedding-edit");
+		await expect(wedding).toContainText(/\d+ pieces/);
 		await expect(page.getByTestId("announcement-text")).not.toBeEmpty();
 		await expect(page).toHaveTitle(/Advance Suite/);
 	});

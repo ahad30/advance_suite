@@ -24,7 +24,7 @@ An independent SaihanLabs demonstration prototype of a wholesale-first commerce 
 
 | Task       | Server (`cd server`)                   | Client (`cd client`)                   |
 | ---------- | -------------------------------------- | -------------------------------------- |
-| Dev server | `npm run dev` (port 5000)              | `npm run dev` (5173)                   |
+| Dev server | `npm run dev` (port 5000)              | `npm run dev` (5175)                   |
 | Typecheck  | `npm run typecheck`                    | (editor, `jsconfig`)                   |
 | Lint       | `npm run lint`                         | `npm run lint`                         |
 | Unit tests | `npm run test:unit`                    | `npm test`                             |

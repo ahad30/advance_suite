@@ -26,7 +26,7 @@ npm run dev                  # http://localhost:5000/api/health
 cd ../client
 npm install
 cp .env.example .env
-npm run dev                  # http://localhost:5173 (proxies /api and /uploads to :5000)
+npm run dev                  # http://localhost:5175 (proxies /api and /uploads to :5000)
 ```
 
 ## Run it with Docker

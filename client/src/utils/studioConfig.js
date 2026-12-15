@@ -221,4 +221,22 @@ export function summaryRows(c, fabric, label) {
 	return rows;
 }
 
+/**
+ * The quote line for a Studio design, as the Suit Studio and the home page's atelier both send it.
+ * @param {StudioConfig} config
+ * @param {{ name: string, swatchImage?: string | null } | undefined} fabric
+ * @param {Record<string, number>} sizes
+ * @param {PrivateLabel} [label]
+ */
+export const studioQuoteLine = (config, fabric, sizes, label) => ({
+	categorySlug: "suits",
+	fabricSlug: config.fabric,
+	fabricName: fabric?.name,
+	swatchImage: fabric?.swatchImage ?? undefined,
+	style: styleText(config),
+	sizes,
+	customisation: { studio: config, privateLabel: label?.enabled ? label : null },
+	source: "studio",
+});
+
 export { labelOf };
