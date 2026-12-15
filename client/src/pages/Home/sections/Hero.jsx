@@ -2,7 +2,7 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import Button from "@/components/Button/Button";
 import { heroAsset } from "@/content/heroAssets";
 import { HERO_INTERVAL_MS, HERO_SLIDES, quoteLink, studioLink } from "@/content/heroSlides";
-import useMediaQuery, { REDUCED_MOTION } from "@/hooks/useMediaQuery";
+import useMediaQuery, { REDUCED_MOTION } from "@/Hooks/useMediaQuery";
 import { cn } from "@/utils/helpers";
 import HeroControls from "./hero/HeroControls";
 import HeroMedia from "./hero/HeroMedia";
