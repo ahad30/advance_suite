@@ -5,6 +5,7 @@ import {
 	cleanMonogram,
 	DEFAULT_CONFIG,
 	parseStudioParams,
+	studioQuoteLine,
 	styleText,
 	summaryRows,
 	toStudioParams,
@@ -70,5 +71,23 @@ describe("studioConfig", () => {
 		);
 		expect(rows.find((r) => r.key === "brand")?.value).toBe("Brand name to follow");
 		expect(rows.find((r) => r.key === "fabric")?.value).toBe("Navy Twill");
+	});
+
+	it("turns a design into one quote line, carrying the label only when it is switched on", () => {
+		const fabric = { slug: "navy-twill", name: "Navy Twill", swatchImage: "/navy.webp" };
+		const label = { enabled: true, brand: "Hartley", labelStyle: "woven-ivory", packaging: "gift-box" };
+		const line = studioQuoteLine(DEFAULT_CONFIG, fabric, { M: 10 }, label);
+		expect(line).toMatchObject({
+			categorySlug: "suits",
+			fabricSlug: "navy-twill",
+			fabricName: "Navy Twill",
+			swatchImage: "/navy.webp",
+			style: styleText(DEFAULT_CONFIG),
+			sizes: { M: 10 },
+			source: "studio",
+		});
+		expect(line.customisation).toEqual({ studio: DEFAULT_CONFIG, privateLabel: label });
+		expect(studioQuoteLine(DEFAULT_CONFIG, fabric, {}, { ...label, enabled: false }).customisation.privateLabel).toBeNull();
+		expect(studioQuoteLine(DEFAULT_CONFIG, fabric, {}).customisation.privateLabel).toBeNull();
 	});
 });

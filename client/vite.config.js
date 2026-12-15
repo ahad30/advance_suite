@@ -14,7 +14,8 @@ export default defineConfig(({ mode }) => {
 		//? scan every lazy page at startup, so a first visit never triggers a re-optimise and full reload
 		optimizeDeps: { entries: ["index.html", "src/**/*.{js,jsx}", "!src/**/*.test.{js,jsx}", "!src/test/**"] },
 		server: {
-			port: 5173,
+			port: 5175,
+			strictPort: true,
 			//? Playwright writes traces here during a run; watching them reloads the pages under test
 			watch: { ignored: ["**/test-results/**", "**/playwright-report/**", "**/blob-report/**"] },
 			//? same-origin in development, so the httpOnly guest cookie works without SameSite=None

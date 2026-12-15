@@ -1,9 +1,9 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const BASE_URL = process.env.E2E_BASE_URL ?? "http://localhost:5173";
+const BASE_URL = process.env.E2E_BASE_URL ?? "http://localhost:5175";
 
 /**
- * Browser tests against the running app (client on 5173, API on 5000, local dev database).
+ * Browser tests against the running app (client on 5175, API on 5000, local dev database).
  * Starts both dev servers when they are not already running.
  */
 export default defineConfig({

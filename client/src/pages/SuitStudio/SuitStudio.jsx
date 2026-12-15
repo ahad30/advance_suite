@@ -43,6 +43,7 @@ import {
 	PACKAGING,
 	parseStudioParams,
 	POCKETS,
+	studioQuoteLine,
 	styleText,
 	summaryRows,
 	toStudioParams,
@@ -153,19 +154,8 @@ export default function SuitStudio() {
 	const volume = price ? volumePrice(price.unit, pieces || EXAMPLE_QUANTITY, wholesale.bulkTiers) : null;
 	const rows = summaryRows(config, fabric, privateLabel);
 
-	const customisation = () => ({ studio: config, privateLabel: privateLabel.enabled ? privateLabel : null });
-
 	const sendToQuote = () => {
-		const line = {
-			categorySlug: "suits",
-			fabricSlug: config.fabric,
-			fabricName: fabric?.name,
-			swatchImage: fabric?.swatchImage ?? undefined,
-			style: styleText(config),
-			sizes,
-			customisation: customisation(),
-			source: "studio",
-		};
+		const line = studioQuoteLine(config, fabric, sizes, privateLabel);
 		if (editingLine) dispatch(updateLine({ id: editingLine.id, patch: line }));
 		else dispatch(addLine(line));
 		if (privateLabel.enabled) {

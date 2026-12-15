@@ -71,6 +71,18 @@ const productsApi = apiSlice.injectEndpoints({
 			providesTags: (_r, _e, slug) => [{ type: "Product", id: slug }],
 		}),
 
+		/**
+		 * Several products by slug, fetched together; a piece that cannot be loaded comes back as null.
+		 * @returns {((ProductSummary & { shortDescription: string, fabric: { name: string, composition: string } | null }) | null)[]}
+		 */
+		getProductsBySlug: builder.query({
+			async queryFn(slugs, _api, _extra, baseQuery) {
+				const results = await Promise.all(slugs.map((slug) => baseQuery(`/products/${encodeURIComponent(slug)}`)));
+				if (results.every((r) => r.error)) return { error: results[0].error };
+				return { data: results.map((r) => r.data?.data ?? null) };
+			},
+		}),
+
 		/** GET /api/products/:slug/related */
 		getRelatedProducts: builder.query({
 			query: (slug) => `/products/${encodeURIComponent(slug)}/related`,
@@ -79,4 +91,10 @@ const productsApi = apiSlice.injectEndpoints({
 	}),
 });
 
-export const { useGetProductsQuery, useGetProductFacetsQuery, useGetProductQuery, useGetRelatedProductsQuery } = productsApi;
+export const {
+	useGetProductsQuery,
+	useGetProductFacetsQuery,
+	useGetProductQuery,
+	useGetProductsBySlugQuery,
+	useGetRelatedProductsQuery,
+} = productsApi;
