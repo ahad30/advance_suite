@@ -1,4 +1,4 @@
-import { fireEvent, screen, within } from "@testing-library/react";
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { Route, Routes } from "react-router-dom";
@@ -441,7 +441,7 @@ describe("Newsletter", () => {
 		const input = screen.getByTestId("home-newsletter-card-email");
 		await user.type(input, "nope");
 		await user.click(screen.getByTestId("home-newsletter-card-submit"));
-		expect(await screen.findByRole("alert")).toHaveTextContent("Enter a valid email address");
+		await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent("Enter a valid email address"));
 		expect(input).toHaveAttribute("aria-invalid", "true");
 		await user.type(input, "@example.com");
 		expect(screen.getByRole("alert")).toBeEmptyDOMElement();
