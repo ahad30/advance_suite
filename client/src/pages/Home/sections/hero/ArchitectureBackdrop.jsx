@@ -23,6 +23,17 @@ const TONES = {
 		lightOpacity: 0.11,
 		shade: "#050506",
 	},
+	gallery: {
+		wall: ["#2B2925", "#1C1B1D"],
+		opening: ["#4A453D", "#23211F"],
+		soffit: "#151416",
+		trim: "#CDB98F",
+		trimOpacity: 0.22,
+		floor: ["#2A2724", "#121214"],
+		light: "#F7EEDB",
+		lightOpacity: 0.2,
+		shade: "#08080A",
+	},
 	ivory: {
 		wall: ["#EEE7D9", "#E2D8C6"],
 		opening: ["#D6CAB3", "#E9E1D1"],

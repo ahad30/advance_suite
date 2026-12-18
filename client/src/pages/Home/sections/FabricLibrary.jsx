@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import Button from "@/components/Button/Button";
+import MaskReveal from "@/components/MaskReveal/MaskReveal";
 import Skeleton from "@/components/Skeleton/Skeleton";
 import { FABRIC_PREVIEW_PARAMS, useGetFabricsQuery } from "@/features/Catalog/catalogApi";
 import SwatchZoom from "@/features/Fabrics/SwatchZoom";
@@ -39,7 +40,7 @@ export default function FabricLibrary() {
 					{loading ? (
 						<Skeleton className="aspect-square w-full" />
 					) : current.swatchImage ? (
-						<SwatchZoom key={current.slug} src={current.swatchImage} alt={`${current.name} swatch`} />
+						<SwatchZoom key={current.slug} src={current.swatchImage} alt={`${current.name} swatch`} lens />
 					) : (
 						<span className="block aspect-square" style={{ backgroundColor: current.colorHex }} />
 					)}
@@ -48,7 +49,7 @@ export default function FabricLibrary() {
 				<div className="flex flex-col lg:col-span-5">
 					<p className="eyebrow">The fabric library</p>
 					<h2 id="home-fabrics" className="mt-4 font-display text-display-sm font-medium text-balance">
-						Begin with the cloth.
+						<MaskReveal>Begin with the cloth.</MaskReveal>
 					</h2>
 					<p className="mt-4 max-w-md text-base text-ink-muted">
 						Every garment, wholesale or ready to wear, starts here. These are the cloths used most in the catalogue.

@@ -269,7 +269,7 @@ export default function SuitStudio() {
 
 			<div className="container-page grid grid-cols-[minmax(0,1fr)] gap-10 pb-28 pt-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-14 lg:pb-20 lg:pt-10">
 				<div className="lg:sticky lg:top-24 lg:self-start">
-					<div className="relative overflow-hidden bg-[radial-gradient(ellipse_at_50%_35%,#F6F1E7_0%,#E7DFCF_70%,#DCD2BF_100%)]">
+					<div className="relative overflow-hidden bg-[radial-gradient(ellipse_at_50%_35%,#4A443B_0%,#26241F_70%,#1C1B1A_100%)]">
 						<div
 							className="absolute left-4 top-4 z-10 flex border border-ink/15 bg-bg/80 p-1 backdrop-blur"
 							role="group"

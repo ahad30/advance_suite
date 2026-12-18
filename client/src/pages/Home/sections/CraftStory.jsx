@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import MaskReveal from "@/components/MaskReveal/MaskReveal";
 import { homeAsset } from "@/content/homeAssets";
 import { CRAFT_NOTE, CRAFT_STAGES } from "@/content/homeContent";
 import useMediaQuery from "@/Hooks/useMediaQuery";
@@ -53,7 +54,7 @@ export default function CraftStory() {
 				<div className="max-w-3xl">
 					<p className="text-2xs uppercase tracking-[0.2em] text-[#CDB98F]">From fabric to fashion</p>
 					<h2 id="home-craft" className="mt-4 font-display text-display-sm font-medium text-balance">
-						Six stages between a bolt of cloth and a finished suit.
+						<MaskReveal>Six stages between a bolt of cloth and a finished suit.</MaskReveal>
 					</h2>
 					<p className="mt-4 text-sm text-[#F3EEE4]/60" data-testid="home-craft-note">
 						{CRAFT_NOTE}

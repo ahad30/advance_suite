@@ -187,30 +187,25 @@ export const WHOLESALE_JOURNEY = [
 	},
 ];
 
-/** Short editorial notes, each leading to a page that already exists. */
-export const STORIES = [
-	{
-		key: "fabric",
-		eyebrow: "The cloth",
-		title: "The art of choosing a fabric",
-		text: "Weight decides the season, the weave decides the character, and the fibre decides how a suit lives through a long day. Read the library by all three.",
-		link: { label: "Explore the fabric library", to: "/fabrics" },
-		slot: "storyFabric",
-	},
-	{
-		key: "construction",
-		eyebrow: "The make",
-		title: "What sits inside a jacket",
-		text: "A canvas behind the chest, a lining that lets it slide on, and a shoulder set to move with you. None of it shows, all of it matters.",
-		link: { label: "How made to measure works", to: "/made-to-measure" },
-	},
-	{
-		key: "label",
-		eyebrow: "The label",
-		title: "Building a collection of your own",
-		text: "A private-label range is a set of decisions: blocks, cloths, trims and packaging, specified once so every reorder matches the first.",
-		link: { label: "Private label in detail", to: "/private-label" },
-	},
+/** The words that run across the band under the two ways in. */
+export const MARQUEE = ["Wholesale", "Private label", "Made to measure", "Suit Studio", "Fabric library", "Ready to wear"];
+
+/** The brand statement, lit word by word as it scrolls through. No claims, only what a label means. */
+export const MANIFESTO =
+	"Your label is the last thing stitched into a jacket and the first thing your customer reads. Choose the cloth, approve the cut, and put your name where only the wearer looks.";
+
+//? invented names to show label styles; none is a client, and the section says so
+export const DEMO_LABELS = [
+	{ name: "Northwind & Co.", style: "woven-navy" },
+	{ name: "Harbour Row", style: "woven-ivory" },
+	{ name: "Maison Ilex", style: "printed-satin" },
+	{ name: "Oakhurst", style: "woven-navy" },
+	{ name: "Calder Street", style: "printed-satin" },
+	{ name: "Fenwick Tailoring", style: "woven-ivory" },
+	{ name: "Larkspur", style: "woven-navy" },
+	{ name: "Greyfield", style: "woven-ivory" },
+	{ name: "Atlas & Thread", style: "printed-satin" },
+	{ name: "Holloway", style: "woven-navy" },
 ];
 
 /** The perfect fit: the Studio's three blocks, with the catalogue's filter value for each. */
@@ -249,4 +244,49 @@ export const FINAL_ENTRANCES = [
 	{ key: "private-label", label: "Explore private label", text: "Your label, linings and packaging.", to: "/private-label" },
 	{ key: "samples", label: "Request fabric samples", text: "Cloths to see and handle first.", to: "/quote?type=samples" },
 	{ key: "retail", label: "Shop the collection", text: "Ready-to-wear tailoring by size.", to: "/products" },
+];
+
+/** Factory and campus: a demo of the section the owner's own photographs will fill. Every image here is stock. */
+export const FACTORY = {
+	eyebrow: "Factory & campus · demo",
+	title: "Show buyers where the work happens.",
+	text: "A wholesale buyer wants to see the floor before the first order. This section is built for the owner's own factory and campus photographs.",
+	note: "Demo imagery: licensed stock photography standing in for the owner's own factory. Not Advance Suite's premises.",
+	floor: "factoryFloor",
+	moments: [
+		{ slot: "factoryHands", label: "At the machine", text: "Seams guided by hand, one panel at a time." },
+		{ slot: "factoryLine", label: "On the line", text: "Cut pieces checked and bundled by size." },
+		{ slot: "factoryPress", label: "At the station", text: "Each operator on one stage of the garment." },
+	],
+	campus: {
+		slot: "campusAerial",
+		inset: "campusRoof",
+		eyebrow: "The campus",
+		title: "One address for the whole order.",
+		text: "Replace these with an aerial of the owner's site, the building, the showroom: the places a buyer would visit.",
+	},
+};
+
+export const LOOKBOOK_FILTERS = [
+	{ key: "all", label: "All" },
+	{ key: "business", label: "Business" },
+	{ key: "evening", label: "Evening" },
+	{ key: "wedding", label: "Wedding" },
+	{ key: "everyday", label: "Everyday" },
+];
+
+/** The lookbook: suits as they are worn. `feature` tiles take two columns; at desktop width four of them fill the mosaic without gaps. */
+export const LOOKBOOK = [
+	{ slot: "look03", title: "Navy two-button, out the door", occasion: "business" },
+	{ slot: "look01", title: "Black double-breasted", occasion: "evening" },
+	{ slot: "look07", title: "Charcoal three-piece", occasion: "business", square: true, feature: true },
+	{ slot: "look05", title: "Pale pinstripe, double-breasted", occasion: "wedding", feature: true },
+	{ slot: "look02", title: "Dinner suit with cummerbund", occasion: "evening" },
+	{ slot: "look04", title: "Grey jacket, black trouser", occasion: "everyday" },
+	{ slot: "look10", title: "Grey suit for the groom", occasion: "wedding" },
+	{ slot: "look12", title: "Navy check, on time", occasion: "everyday", square: true, feature: true },
+	{ slot: "look06", title: "Dark suit, open collar", occasion: "business", feature: true },
+	{ slot: "look08", title: "Midnight suit, burgundy tie", occasion: "evening" },
+	{ slot: "look09", title: "Navy, buttoned", occasion: "business" },
+	{ slot: "look11", title: "Black suit, in black and white", occasion: "evening" },
 ];

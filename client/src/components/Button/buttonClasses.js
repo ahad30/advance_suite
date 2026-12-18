@@ -1,15 +1,16 @@
 import { cn } from "@/utils/helpers";
 
-/** @typedef {"primary" | "accent" | "light" | "outline" | "inverse" | "ghost" | "link"} ButtonVariant */
+/** @typedef {"primary" | "accent" | "light" | "paper" | "outline" | "inverse" | "ghost" | "link"} ButtonVariant */
 /** @typedef {"sm" | "md" | "lg"} ButtonSize */
 
 const VARIANTS = {
 	primary: "bg-ink text-bg hover:bg-accent",
 	accent: "bg-accent text-accent-ink hover:bg-ink hover:text-bg",
-	light: "bg-bg text-ink hover:bg-surface-2",
+	//? light and inverse sit on dark photographs and navy sections, so their colours are fixed, not themed
+	light: "bg-[#F3EEE4] text-[#0C0E14] hover:bg-[#CDB98F]",
+	paper: "bg-[#1E1C1A] text-[#F3EEE4] hover:bg-[#0E1424]",
 	outline: "border border-ink text-ink hover:bg-ink hover:text-bg",
-	//? outline for dark backgrounds; a variant because cn() cannot override text-ink from outside
-	inverse: "border border-bg text-bg hover:bg-bg hover:text-ink",
+	inverse: "border border-[#F3EEE4] text-[#F3EEE4] hover:bg-[#F3EEE4] hover:text-[#0C0E14]",
 	ghost: "text-ink hover:bg-surface-2",
 	link: "link-underline px-0 text-ink",
 };

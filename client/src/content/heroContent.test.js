@@ -4,7 +4,19 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { HERO_ASSET_SLOTS, HERO_ASSETS, heroAsset } from "./heroAssets";
 import { HOME_ASSET_SLOTS, HOME_ASSETS, homeAsset } from "./homeAssets";
-import { CRAFT_STAGES, FINAL_ENTRANCES, JOURNEY, LOOK, OCCASIONS, STORIES, WHOLESALE_JOURNEY } from "./homeContent";
+import { LABEL_STYLES } from "@/utils/studioConfig";
+import {
+	CRAFT_STAGES,
+	DEMO_LABELS,
+	FACTORY,
+	FINAL_ENTRANCES,
+	JOURNEY,
+	LOOK,
+	LOOKBOOK,
+	LOOKBOOK_FILTERS,
+	OCCASIONS,
+	WHOLESALE_JOURNEY,
+} from "./homeContent";
 import { HERO_SLIDES, SHOWROOM_FABRICS, pickShowroomFabrics, quoteLink, studioLink } from "./heroSlides";
 
 describe("hero slides", () => {
@@ -97,8 +109,19 @@ describe("home section assets", () => {
 	});
 
 	it("point every section slot at a slot that exists", () => {
-		const used = [...JOURNEY.paths, ...OCCASIONS, ...STORIES, ...CRAFT_STAGES].map((x) => x.slot).filter(Boolean);
+		const used = [...JOURNEY.paths, ...OCCASIONS, ...CRAFT_STAGES, ...FACTORY.moments, ...LOOKBOOK]
+			.map((x) => x.slot)
+			.filter(Boolean);
+		used.push(FACTORY.floor, FACTORY.campus.slot, FACTORY.campus.inset);
 		for (const slot of used) expect(HOME_ASSET_SLOTS).toHaveProperty(slot);
+	});
+
+	it("give every lookbook photograph an occasion that has a filter, and use each photograph once", () => {
+		const keys = LOOKBOOK_FILTERS.map((f) => f.key);
+		for (const l of LOOKBOOK) expect(keys).toContain(l.occasion);
+		expect(new Set(LOOKBOOK.map((l) => l.slot)).size).toBe(LOOKBOOK.length);
+		for (const l of LOOKBOOK)
+			expect(HOME_ASSET_SLOTS[l.slot].height === HOME_ASSET_SLOTS[l.slot].width).toBe(Boolean(l.square));
 	});
 });
 
@@ -106,11 +129,10 @@ describe("home content", () => {
 	it("only links to pages that exist", () => {
 		const links = [
 			...JOURNEY.paths.flatMap((p) => [p.primary.to, p.secondary.to]),
-			...STORIES.map((s) => s.link.to),
 			...WHOLESALE_JOURNEY.filter((s) => s.cta).map((s) => s.cta.to),
 			...FINAL_ENTRANCES.map((e) => e.to),
 		];
-		const pages = /^\/(quote|wholesale|products|fabrics|made-to-measure|private-label|suit-studio)(\?|$)/;
+		const pages = /^\/(quote|wholesale|products|fabrics|made-to-measure|private-label|suit-studio|journal)(\?|$)/;
 		for (const to of links) expect(to).toMatch(pages);
 	});
 
@@ -126,5 +148,13 @@ describe("home content", () => {
 		for (const slug of Object.keys(LOOK.photoSpots ?? {})) expect(slugs).toContain(slug);
 		//? the stock photograph does not show the catalogue's own pieces
 		expect(LOOK.photoMatchesCatalogue).toBe(false);
+	});
+});
+
+describe("brand section labels", () => {
+	it("use label styles the Studio offers, and names unique to the demo", () => {
+		const styles = LABEL_STYLES.map((l) => l.key);
+		for (const l of DEMO_LABELS) expect(styles).toContain(l.style);
+		expect(new Set(DEMO_LABELS.map((l) => l.name)).size).toBe(DEMO_LABELS.length);
 	});
 });

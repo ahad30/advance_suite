@@ -51,14 +51,14 @@ export default function Demo() {
 				/>
 			</Helmet>
 
-			<section className="relative overflow-hidden bg-ink text-bg">
+			<section className="relative overflow-hidden bg-night text-[#F3EEE4]">
 				<div className="container-page grid items-center gap-10 py-16 md:grid-cols-[1.2fr_1fr] md:py-24">
 					<div>
 						<p className="eyebrow text-brass">Presented by SaihanLabs</p>
 						<h1 className="mt-5 font-display text-display-md font-medium text-balance" data-testid="demo-title">
 							Advance Suite — A Smarter Digital Future for Wholesale Fashion
 						</h1>
-						<p className="mt-6 max-w-xl text-lg text-bg/75">
+						<p className="mt-6 max-w-xl text-lg text-[#F3EEE4]/75">
 							A working prototype of how a menswear manufacturer could take wholesale orders online: design, cloth,
 							private label and the order itself, in one place.
 						</p>
@@ -75,7 +75,7 @@ export default function Demo() {
 								Open the Suit Studio
 							</Button>
 						</div>
-						<p className="mt-6 max-w-xl text-xs text-bg/55">
+						<p className="mt-6 max-w-xl text-xs text-[#F3EEE4]/55">
 							An independent demonstration by SaihanLabs. Every product, price, company and order in it is
 							fictional, and it is not the website of any real manufacturer.
 						</p>

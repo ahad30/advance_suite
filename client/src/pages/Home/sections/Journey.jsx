@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import Button from "@/components/Button/Button";
+import MaskReveal from "@/components/MaskReveal/MaskReveal";
 import Reveal from "@/components/Reveal/Reveal";
 import { homeAsset } from "@/content/homeAssets";
 import { JOURNEY } from "@/content/homeContent";
@@ -34,7 +35,7 @@ export default function Journey() {
 						id="home-journey"
 						className="mt-4 max-w-3xl font-display text-display-sm font-medium text-balance lg:text-display-md"
 					>
-						{JOURNEY.title}
+						<MaskReveal>{JOURNEY.title}</MaskReveal>
 					</h2>
 				</div>
 				<p className="max-w-sm text-sm text-ink-muted lg:pb-2">
@@ -49,6 +50,7 @@ export default function Journey() {
 					data-testid="home-journey-wholesale-panel"
 				>
 					<EditorialPicture
+						parallax
 						asset={homeAsset(WHOLESALE.slot)}
 						tone="dark"
 						sizes="(min-width: 1024px) 34vw, 100vw"
@@ -89,12 +91,13 @@ export default function Journey() {
 
 				<div className="relative flex flex-col bg-surface" data-testid="home-journey-retail-panel">
 					<EditorialPicture
+						parallax
 						asset={homeAsset(RETAIL.slot)}
 						sizes="(min-width: 1024px) 30vw, 100vw"
-						className="aspect-[4/5] bg-[#E9E2D3] sm:aspect-[16/11] lg:mx-12 lg:mt-12 lg:aspect-[4/3.4]"
+						className="aspect-[4/5] bg-[#1F1D1B] sm:aspect-[16/11] lg:mx-12 lg:mt-12 lg:aspect-[4/3.4]"
 						fallback={
-							<div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_30%,#F6F1E7,#E2D8C4)]">
-								<span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[22%] bg-[#D8CCB4]" />
+							<div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_30%,#4A443B,#1C1B1A)]">
+								<span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[22%] bg-[#2C2925]" />
 								<DrawnSuit
 									cloth="sharkskin"
 									style={{ breasted: "double", buttons: 6, lapel: "peak", fit: "slim" }}

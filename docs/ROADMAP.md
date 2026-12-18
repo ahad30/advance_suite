@@ -85,7 +85,7 @@ The prototype is an independent SaihanLabs demonstration. All business figures, 
 
 ## Then: retail completion
 
-(d) full shop and product page features, (e) cart, wishlist, search overlay, (f) checkout and orders, (g) remaining content pages (journal, FAQ, contact; shipping, returns, privacy and terms only with owner-approved text), (h) performance, accessibility and SEO pass. The React Router 7 upgrade (audit F9) goes in as its own change after W1.
+(d) full shop and product page features, (e) cart, wishlist, search overlay, (f) checkout and orders, (g) remaining content pages (journal done, with the newsletter sign-up; FAQ, contact; shipping, returns, privacy and terms only with owner-approved text), (h) performance, accessibility and SEO pass. The React Router 7 upgrade (audit F9) goes in as its own change after W1.
 
 ## Migrations
 

@@ -11,14 +11,20 @@ afterEach(() => vi.unstubAllGlobals());
 
 const BELOW_THE_FOLD = [
 	"home-look",
+	"home-new-season",
+	"home-lookbook",
 	"home-atelier",
 	"home-fabric-library",
+	"home-cloth-reveal",
 	"home-craft",
+	"home-factory",
+	"home-brand",
 	"home-private-label",
 	"home-occasions",
-	"home-stories",
+	"home-journal",
 	"home-wholesale-journey",
 	"home-fit",
+	"home-newsletter",
 	"home-final",
 ];
 

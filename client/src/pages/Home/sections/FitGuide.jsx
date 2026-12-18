@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Button from "@/components/Button/Button";
+import MaskReveal from "@/components/MaskReveal/MaskReveal";
 import { SCENE_CLOTHS } from "@/content/heroSlides";
 import { FIT_GUIDE, FIT_NOTE } from "@/content/homeContent";
 import SuitIllustration from "@/features/Studio/SuitIllustration";
@@ -20,7 +21,7 @@ export default function FitGuide() {
 				<div className="lg:col-span-4">
 					<p className="eyebrow">The perfect fit</p>
 					<h2 id="home-fit" className="mt-4 font-display text-display-sm font-medium text-balance">
-						Three cuts, one cloth.
+						<MaskReveal>Three cuts, one cloth.</MaskReveal>
 					</h2>
 					<div className="mt-8 min-h-[7.5rem]" aria-live="polite" data-testid="home-fit-detail" data-fit={fit.key}>
 						<p className="font-display text-3xl">{fit.label}</p>
@@ -51,11 +52,11 @@ export default function FitGuide() {
 							>
 								<span
 									className={cn(
-										"relative block aspect-[3/4.4] w-full bg-[radial-gradient(ellipse_at_50%_30%,#F6F1E7,#E5DCC9)] transition-opacity duration-300",
+										"relative block aspect-[3/4.4] w-full bg-[radial-gradient(ellipse_at_50%_30%,#4A443B,#1C1B1A)] transition-opacity duration-300",
 										!selected && "opacity-55 group-hover:opacity-80",
 									)}
 								>
-									<span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[12%] bg-[#D9CEB7]" />
+									<span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[12%] bg-[#2C2925]" />
 									<span aria-hidden="true" className="absolute inset-0">
 										<SuitIllustration
 											config={{ ...DEFAULT_CONFIG, fabric: "sharkskin", fit: f.key }}

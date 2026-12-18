@@ -22,6 +22,9 @@ export default {
 				success: v("success"),
 				warning: v("warning"),
 				danger: v("danger"),
+				//? dark surfaces that stay dark in either palette: bars, toasts, tooltips, and navy sections
+				panel: v("panel"),
+				night: v("night"),
 			},
 			fontFamily: {
 				display: ["var(--font-display)"],
@@ -35,8 +38,8 @@ export default {
 			},
 			borderRadius: { sm: "2px", DEFAULT: "4px" },
 			boxShadow: {
-				1: "0 1px 2px rgb(30 28 26 / 0.06)",
-				2: "0 12px 32px -12px rgb(30 28 26 / 0.25)",
+				1: "0 1px 2px rgb(0 0 0 / 0.35)",
+				2: "0 18px 40px -14px rgb(0 0 0 / 0.65)",
 			},
 			transitionTimingFunction: { out: "cubic-bezier(.22,1,.36,1)" },
 			transitionDuration: { 150: "150ms", 300: "300ms", 600: "600ms" },
@@ -52,6 +55,14 @@ export default {
 				"slide-out-right": { from: { transform: "none" }, to: { transform: "translateX(100%)" } },
 				"slide-in-left": { from: { transform: "translateX(-100%)" }, to: { transform: "none" } },
 				"slide-out-left": { from: { transform: "none" }, to: { transform: "translateX(-100%)" } },
+				"mega-in": {
+					from: { opacity: "0", clipPath: "inset(0 0 100% 0)", transform: "translateY(-6px)" },
+					to: { opacity: "1", clipPath: "inset(0 0 0 0)", transform: "none" },
+				},
+				"stagger-rise": {
+					from: { opacity: "0", transform: "translateY(16px)" },
+					to: { opacity: "1", transform: "none" },
+				},
 			},
 			animation: {
 				"fade-in": "fade-in 300ms cubic-bezier(.22,1,.36,1)",
@@ -62,6 +73,8 @@ export default {
 				"slide-out-right": "slide-out-right 250ms ease-in",
 				"slide-in-left": "slide-in-left 300ms cubic-bezier(.22,1,.36,1)",
 				"slide-out-left": "slide-out-left 250ms ease-in",
+				"mega-in": "mega-in 450ms cubic-bezier(.22,1,.36,1)",
+				"stagger-rise": "stagger-rise 600ms cubic-bezier(.22,1,.36,1) both",
 			},
 		},
 	},

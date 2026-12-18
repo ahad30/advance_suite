@@ -46,16 +46,16 @@ export const HERO_ASSETS = {
 	wholesaleDesktop: {
 		kind: "licensed",
 		alt: "",
-		focal: { desktop: "50% 50%" },
-		credit: unsplash("Araf Ibne Alam"),
+		focal: { desktop: "50% 30%" },
+		credit: unsplash("Tamarcus Brown"),
 	},
-	wholesaleMobile: { kind: "licensed", alt: "", focal: { mobile: "50% 50%" }, credit: unsplash("Araf Ibne Alam") },
+	wholesaleMobile: { kind: "licensed", alt: "", focal: { mobile: "50% 0%" }, credit: unsplash("Tamarcus Brown") },
 	retailDesktop: { kind: "licensed", alt: "", focal: { desktop: "60% 40%" }, credit: unsplash("Ben Rosett") },
 	retailMobile: { kind: "licensed", alt: "", focal: { mobile: "50% 40%" }, credit: unsplash("Ben Rosett") },
 	craftDetail: {
 		kind: "licensed",
-		alt: "Close-up of a grey jacket's notch lapel and pocket square",
-		credit: unsplash("Hardini Lestari"),
+		alt: "A tailor stitching dark suiting at a sewing machine",
+		credit: unsplash("Anil Reddy"),
 	},
 	architecture: null,
 };

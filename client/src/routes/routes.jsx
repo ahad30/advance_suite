@@ -33,6 +33,8 @@ export const routeConfig = [
 					{ path: "suit-studio", lazy: page(() => import("@/pages/SuitStudio/SuitStudio")) },
 					{ path: "quote", lazy: page(() => import("@/pages/Quote/Quote")) },
 					{ path: "demo", lazy: page(() => import("@/pages/Demo/Demo")) },
+					{ path: "journal", lazy: page(() => import("@/pages/Journal/Journal")) },
+					{ path: "journal/:slug", lazy: page(() => import("@/pages/Journal/JournalArticle")) },
 					{ path: "*", element: <NotFound /> },
 				],
 			},

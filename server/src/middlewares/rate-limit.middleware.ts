@@ -24,13 +24,20 @@ export const globalLimiter = limiter(
 	"Too many requests. Please wait a few minutes and try again.",
 );
 
-/** Public form posts (reviews now; contact, newsletter, bulk orders and made-to-measure later): 10 per 15 minutes per IP. */
+/** Public form posts (reviews now; contact, bulk orders and made-to-measure later): 10 per 15 minutes per IP. */
 export const formLimiter = limiter(10, "You have sent several forms in a short time. Please wait a few minutes and try again.");
 
 //? the presenter and the e2e suite submit many quote requests in a row; production keeps the form limit
 export const inquiryLimiter = limiter(
 	configs.IS_PROD ? 10 : 200,
 	"You have sent several quote requests in a short time. Please wait a few minutes and try again.",
+);
+
+//? the e2e suite signs up on every run; production keeps the form limit
+export const NEWSLETTER_LIMIT = configs.IS_PROD ? 10 : 200;
+export const newsletterLimiter = limiter(
+	NEWSLETTER_LIMIT,
+	"You have sent several forms in a short time. Please wait a few minutes and try again.",
 );
 
 /** Attachment uploads and draft saves: 60 per 15 minutes per IP in production. */

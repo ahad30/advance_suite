@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import Button from "@/components/Button/Button";
+import MaskReveal from "@/components/MaskReveal/MaskReveal";
 import { SCENE_CLOTHS } from "@/content/heroSlides";
 import SuitIllustration from "@/features/Studio/SuitIllustration";
 import { addLine } from "@/features/Wholesale/quoteSlice";
@@ -73,7 +74,7 @@ export default function SuitAtelier({ cloth, onCloth }) {
 				<div className="lg:col-span-5 lg:col-start-8 lg:row-start-1">
 					<p className="text-2xs uppercase tracking-[0.2em] text-[#CDB98F]">The digital suit atelier</p>
 					<h2 id="home-atelier" className="mt-4 font-display text-display-sm font-medium text-balance">
-						Shape a suit in four choices.
+						<MaskReveal>Shape a suit in four choices.</MaskReveal>
 					</h2>
 					<p className="mt-4 max-w-md text-base text-[#F3EEE4]/70">
 						Cloth, lapel, front and lining, drawn as you choose. Every other detail waits for you in the full Studio.

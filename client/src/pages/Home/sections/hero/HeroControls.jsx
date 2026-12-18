@@ -33,7 +33,7 @@ export default function HeroControls({ slides, index, go, prev, next, autoplay, 
 	const square = cn(
 		"grid size-11 shrink-0 place-items-center border transition-colors duration-300",
 		dark
-			? "border-[#F3EEE4]/30 text-[#F3EEE4] hover:border-[#F3EEE4] hover:bg-[#F3EEE4] hover:text-ink"
+			? "border-[#F3EEE4]/30 text-[#F3EEE4] hover:border-[#F3EEE4] hover:bg-[#F3EEE4] hover:text-[#0C0E14]"
 			: "border-ink/25 text-ink hover:border-ink hover:bg-ink hover:text-bg",
 	);
 

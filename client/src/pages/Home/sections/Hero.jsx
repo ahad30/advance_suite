@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import Button from "@/components/Button/Button";
+import MovingBorder from "@/components/MovingBorder/MovingBorder";
 import { heroAsset } from "@/content/heroAssets";
 import { HERO_INTERVAL_MS, HERO_SLIDES, quoteLink, studioLink } from "@/content/heroSlides";
 import useMediaQuery, { REDUCED_MOTION } from "@/Hooks/useMediaQuery";
@@ -13,11 +14,11 @@ import useShowroomFabrics from "./hero/useShowroomFabrics";
 
 const COUNT = HERO_SLIDES.length;
 const detailOverPhoto = Boolean(heroAsset("wholesaleDesktop") && heroAsset("craftDetail"));
-const SURFACES = { wholesale: "bg-[#0E1424]", retail: "bg-[#131417]", studio: "bg-[#ECE5D7]" };
+const SURFACES = { wholesale: "bg-[#0E1424]", retail: "bg-[#131417]", studio: "bg-[#1C1B1D]" };
 const SCRIMS = {
 	wholesale: "from-[#0B1020]/95 via-[#0B1020]/60",
 	retail: "from-[#0E0F12]/95 via-[#0E0F12]/60",
-	studio: "from-[#ECE5D7]/95 via-[#ECE5D7]/60",
+	studio: "from-[#141316]/95 via-[#141316]/60",
 };
 const INERT = { inert: "" };
 const EASE = "ease-[cubic-bezier(0.22,1,0.36,1)]";
@@ -145,6 +146,7 @@ export default function Hero({ cloth: sharedCloth, onCloth }) {
 			error={showroom.error}
 			onRetry={showroom.retry}
 			className={className}
+			tone="dark"
 		/>
 	);
 
@@ -322,24 +324,29 @@ export default function Hero({ cloth: sharedCloth, onCloth }) {
 								)}
 
 								<div className={cn("mt-7 flex flex-wrap gap-3 lg:mt-9", rise)} style={step(5)}>
-									<Button
-										to={primaryTo}
-										variant={light ? "light" : "primary"}
-										className="group relative w-full overflow-hidden sm:w-auto lg:h-12 lg:px-8"
-										data-testid={slide.primary.testId}
-									>
-										<span
-											aria-hidden="true"
-											className={cn(
-												"pointer-events-none absolute inset-y-0 left-0 w-1/3 -translate-x-full -skew-x-12 bg-gradient-to-r from-transparent to-transparent motion-safe:animate-[hero-shine_5s_ease-in-out_infinite] motion-reduce:hidden",
-												light ? "via-[#CDB98F]/45" : "via-white/30",
-											)}
-										/>
-										{slide.primary.label}
-										<Arrow
-											className={cn("transition-transform duration-300 group-hover:translate-x-1", EASE)}
-										/>
-									</Button>
+									<MovingBorder className="w-full sm:w-auto">
+										<Button
+											to={primaryTo}
+											variant={light ? "light" : "primary"}
+											className="group relative w-full overflow-hidden lg:h-12 lg:px-8"
+											data-testid={slide.primary.testId}
+										>
+											<span
+												aria-hidden="true"
+												className={cn(
+													"pointer-events-none absolute inset-y-0 left-0 w-1/3 -translate-x-full -skew-x-12 bg-gradient-to-r from-transparent to-transparent motion-safe:animate-[hero-shine_5s_ease-in-out_infinite] motion-reduce:hidden",
+													light ? "via-[#CDB98F]/45" : "via-white/30",
+												)}
+											/>
+											{slide.primary.label}
+											<Arrow
+												className={cn(
+													"transition-transform duration-300 group-hover:translate-x-1",
+													EASE,
+												)}
+											/>
+										</Button>
+									</MovingBorder>
 									<Button
 										to={secondaryTo}
 										variant={light ? "inverse" : "outline"}

@@ -5,7 +5,8 @@ import useMediaQuery, { REDUCED_MOTION } from "@/Hooks/useMediaQuery";
 
 export const ROTATE_MS = 5000;
 
-const control = "inline-flex size-8 items-center justify-center text-bg/70 transition-colors hover:text-bg focus-visible:text-bg";
+const control =
+	"inline-flex size-8 items-center justify-center text-ink/70 transition-colors hover:text-ink focus-visible:text-ink";
 
 /**
  * The thin bar above the header. Rotates the shop's announcements every 5 seconds, pausing while hovered or focused,
@@ -26,13 +27,13 @@ export default function AnnouncementBar() {
 		return () => window.clearInterval(timer);
 	}, [rotating, messages.length]);
 
-	if (messages.length === 0) return <div className="h-9 bg-ink" aria-hidden="true" />;
+	if (messages.length === 0) return <div className="h-9 border-b border-line bg-panel" aria-hidden="true" />;
 	const step = (by) => setIndex((i) => (i + by + messages.length) % messages.length);
 
 	return (
 		<section
 			aria-label="Announcements"
-			className="bg-ink text-bg"
+			className="border-b border-line bg-panel text-ink"
 			onMouseEnter={() => setHovered(true)}
 			onMouseLeave={() => setHovered(false)}
 			onFocus={() => setHovered(true)}

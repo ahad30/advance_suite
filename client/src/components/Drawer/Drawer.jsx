@@ -7,6 +7,7 @@ import { cn } from "@/utils/helpers";
  * @property {string} title Announced when the drawer opens
  * @property {boolean} [hideTitle] Keep the title for screen readers but do not show it
  * @property {"left" | "right"} [side]
+ * @property {"md" | "full"} [size] "full" covers the whole screen, as the mobile menu does
  * @property {boolean} [open] Controlled open state; pair with onOpenChange
  * @property {(open: boolean) => void} [onOpenChange]
  * @property {import("react").ReactElement} [trigger] The button that opens it; focus returns there on close
@@ -24,6 +25,7 @@ export default function Drawer({
 	title,
 	hideTitle = false,
 	side = "right",
+	size = "md",
 	open,
 	onOpenChange,
 	trigger,
@@ -35,11 +37,12 @@ export default function Drawer({
 		<Dialog.Root open={open} onOpenChange={onOpenChange}>
 			{trigger && <Dialog.Trigger asChild>{trigger}</Dialog.Trigger>}
 			<Dialog.Portal>
-				<Dialog.Overlay className="fixed inset-0 z-50 bg-ink/40 data-[state=closed]:animate-fade-out data-[state=open]:animate-fade-in" />
+				<Dialog.Overlay className="fixed inset-0 z-50 bg-black/70 backdrop-blur-[2px] data-[state=closed]:animate-fade-out data-[state=open]:animate-fade-in" />
 				<Dialog.Content
 					aria-describedby={undefined}
 					className={cn(
-						"fixed inset-y-0 z-50 flex w-[min(28rem,100%-3rem)] flex-col bg-bg shadow-2 focus:outline-none",
+						"fixed inset-y-0 z-50 isolate flex flex-col overflow-hidden bg-bg shadow-2 focus:outline-none",
+						size === "full" ? "w-full" : "w-[min(28rem,100%-3rem)]",
 						side === "right"
 							? "right-0 data-[state=closed]:animate-slide-out-right data-[state=open]:animate-slide-in-right"
 							: "left-0 data-[state=closed]:animate-slide-out-left data-[state=open]:animate-slide-in-left",

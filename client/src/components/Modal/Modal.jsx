@@ -26,7 +26,7 @@ export default function Modal({ title, description, open, onOpenChange, trigger,
 		<Dialog.Root open={open} onOpenChange={onOpenChange}>
 			{trigger && <Dialog.Trigger asChild>{trigger}</Dialog.Trigger>}
 			<Dialog.Portal>
-				<Dialog.Overlay className="fixed inset-0 z-50 bg-ink/40 data-[state=closed]:animate-fade-out data-[state=open]:animate-fade-in" />
+				<Dialog.Overlay className="fixed inset-0 z-50 bg-black/70 backdrop-blur-[2px] data-[state=closed]:animate-fade-out data-[state=open]:animate-fade-in" />
 				<Dialog.Content
 					className={cn(
 						"fixed left-1/2 top-1/2 z-50 max-h-[90dvh] w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto bg-bg p-6 shadow-2 focus:outline-none data-[state=closed]:animate-fade-out data-[state=open]:animate-fade-in md:p-10",

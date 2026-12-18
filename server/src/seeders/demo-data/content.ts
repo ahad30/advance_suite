@@ -198,13 +198,13 @@ A half-canvas jacket has a floating layer of wool and horsehair canvas through t
 
 Full canvas runs the floating canvas the whole length of the front. It is the most work and the most forgiving: the jacket drapes from the shoulder like cloth, not cardboard.
 
-## What we use
+## How to tell
 
-Every Advance Suite jacket is half-canvas at minimum. Our evening and made-to-measure jackets are fully canvassed. Pinch the cloth just above the top button: if you can feel a separate, springy layer, it is canvas.`,
+Pinch the cloth just above the top button and pull the layers gently apart. If you can feel a separate, springy layer moving on its own, it is canvas. If the front feels like a single stiff sheet, it is fused. Ask the maker which construction a jacket uses; it is a fair question at any price.`,
 	},
 	{
 		title: "Taking your own measurements for made-to-measure",
-		excerpt: "Good numbers come from a few simple habits. Here is how we would measure you in the fitting room.",
+		excerpt: "Good numbers come from a few simple habits. Here is how to get them right at home.",
 		tags: ["Fit"],
 		author: "The Advance Suite atelier",
 		daysAgo: 19,
@@ -227,7 +227,7 @@ Breathe normally and let the tape sit snug but not tight: you should be able to 
 
 1. **Sleeve length to the wrong point.** Measure from the shoulder seam to the hinge of the wrist, not the base of the thumb.
 2. **Measuring the waist where trousers sit.** Jacket waist is taken at the narrowest point, usually around the navel.
-3. **Rounding generously.** Give us the true number. We add the ease a jacket needs; adding it twice is how jackets end up too big.`,
+3. **Rounding generously.** Give the true number. The pattern adds the ease a jacket needs; adding it twice is how jackets end up too big.`,
 	},
 	{
 		title: "Flannel, explained",
@@ -319,7 +319,7 @@ An open basket weave in wool. Air passes straight through, and the springy yarn 
 
 ## Construction matters as much as cloth
 
-An unlined or quarter-lined jacket with a light canvas is cooler than any cloth in a fully lined, heavily fused jacket. All of our summer pieces are unlined or half-lined for this reason.`,
+An unlined or quarter-lined jacket with a light canvas is cooler than any cloth in a fully lined, heavily fused jacket. For a hot summer, look for unlined or half-lined construction first and the cloth second.`,
 	},
 ];
 
