@@ -25,6 +25,7 @@ import { ProductCollectionModel } from "./product-collection.mod";
 import { ProductImageModel } from "./product-image.mod";
 import { ProductVariantModel } from "./product-variant.mod";
 import { ProductModel } from "./product.mod";
+import { QuotationLineModel, QuotationModel } from "./quotation.mod";
 import { ReviewModel } from "./review.mod";
 import { SETTING_KEYS, SettingModel, type SettingKey } from "./setting.mod";
 import { WishlistItemModel } from "./wishlist-item.mod";
@@ -87,6 +88,9 @@ BulkOrderInquiryModel.hasMany(InquirySampleModel, { as: "samples", foreignKey: "
 InquirySampleModel.belongsTo(FabricModel, { as: "fabric", foreignKey: "fabricId" });
 BulkOrderInquiryModel.hasMany(InquiryAttachmentModel, { as: "attachments", foreignKey: "inquiryId" });
 BulkOrderInquiryModel.hasMany(InquiryEventModel, { as: "events", foreignKey: "inquiryId" });
+BulkOrderInquiryModel.hasMany(QuotationModel, { as: "quotations", foreignKey: "inquiryId" });
+QuotationModel.belongsTo(BulkOrderInquiryModel, { as: "inquiry", foreignKey: "inquiryId" });
+QuotationModel.hasMany(QuotationLineModel, { as: "lines", foreignKey: "quotationId" });
 
 export {
 	AddressModel,
@@ -113,6 +117,8 @@ export {
 	ProductImageModel,
 	ProductModel,
 	ProductVariantModel,
+	QuotationLineModel,
+	QuotationModel,
 	ReviewModel,
 	SETTING_KEYS,
 	SettingModel,

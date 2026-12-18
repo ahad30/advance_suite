@@ -1,5 +1,6 @@
 import { createBrowserRouter } from "react-router-dom";
 import MainLayout from "@/layouts/Main/MainLayout";
+import OwnerLayout from "@/layouts/Owner/OwnerLayout";
 import ErrorPage, { NotFound } from "@/Shared/ErrorPage/ErrorPage";
 
 /**
@@ -8,7 +9,7 @@ import ErrorPage, { NotFound } from "@/Shared/ErrorPage/ErrorPage";
  */
 const page = (load) => () => load().then((m) => ({ Component: m.default }));
 
-//* Each milestone adds its pages here (docs/ROADMAP.md). Owner and portal routes arrive in W2 and W3.
+//* Each milestone adds its pages here (docs/ROADMAP.md). Portal routes arrive in W3.
 export const routeConfig = [
 	{
 		path: "/",
@@ -38,6 +39,18 @@ export const routeConfig = [
 					{ path: "*", element: <NotFound /> },
 				],
 			},
+		],
+	},
+	{
+		path: "/owner",
+		element: <OwnerLayout />,
+		errorElement: <ErrorPage />,
+		children: [
+			{ index: true, lazy: page(() => import("@/pages/Owner/OwnerOverview")) },
+			{ path: "pipeline", lazy: page(() => import("@/pages/Owner/OwnerPipeline")) },
+			{ path: "inquiries/:reference", lazy: page(() => import("@/pages/Owner/OwnerInquiry")) },
+			{ path: "quotations/:id/print", lazy: page(() => import("@/pages/Owner/QuotationPrint")) },
+			{ path: "*", element: <NotFound /> },
 		],
 	},
 ];

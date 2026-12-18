@@ -12,7 +12,16 @@ import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
 export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "/api";
 
-export const TAG_TYPES = /** @type {const} */ (["Product", "Cart", "Wishlist", "Order", "Review"]);
+export const TAG_TYPES = /** @type {const} */ ([
+	"Product",
+	"Cart",
+	"Wishlist",
+	"Order",
+	"Review",
+	"DemoRole",
+	"OwnerInquiry",
+	"OwnerOverview",
+]);
 
 /**
  * The one RTK Query API. Each area adds its endpoints with `apiSlice.injectEndpoints` in features/<Area>/.

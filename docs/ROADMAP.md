@@ -6,12 +6,14 @@ The prototype is an independent SaihanLabs demonstration. All business figures, 
 
 ## Done
 
-| Step | What                                                                   | Commit      |
-| ---- | ---------------------------------------------------------------------- | ----------- |
-| (a)  | Scaffolding, database, migrations, demo seed                           | merged      |
-| (b)  | Catalog, search, facets, reviews, settings, sitemap APIs               | `4deef8b`   |
-| (c)  | Design system, layout shell, home page                                 | `8258d1c`   |
-| 0    | Checkpoint, audit (`docs/PROJECT-AUDIT.md`), this roadmap, `AGENTS.md` | this branch |
+| Step | What                                                                   | Commit                    |
+| ---- | ---------------------------------------------------------------------- | ------------------------- |
+| (a)  | Scaffolding, database, migrations, demo seed                           | merged                    |
+| (b)  | Catalog, search, facets, reviews, settings, sitemap APIs               | `4deef8b`                 |
+| (c)  | Design system, layout shell, home page                                 | `8258d1c`                 |
+| 0    | Checkpoint, audit (`docs/PROJECT-AUDIT.md`), this roadmap, `AGENTS.md` | merged                    |
+| W1   | Wholesale storefront, quote builder, studio, fabric explorer, `/demo`  | merged                    |
+| W2   | Demo roles, owner overview, pipeline board, inquiry detail, quotations | `feat/w2-owner-dashboard` |
 
 ## W1 — Wholesale storefront and quote builder
 
@@ -43,6 +45,8 @@ The prototype is an independent SaihanLabs demonstration. All business figures, 
 6. The browser console shows no errors on any W1 page; no unconfirmed delivery, returns or alteration promise appears anywhere.
 
 ## W2 — Owner dashboard
+
+Built in one change: `DEMO_MODE` and the demo role switch (in the prototype notice), `/owner` overview, `/owner/pipeline` board, `/owner/inquiries/:reference` detail with notes, follow-ups, files and history, and the quotation editor with revisions and a printable preview. Active orders and accepted quotations show once W3 adds orders.
 
 - Demo role switcher: Owner, Wholesale customer (fictional company), Retail customer. Enforced by `requireRole` on the server; available only when `DEMO_MODE=true`.
 - Executive overview: new inquiries, pending and approved quotations, pipeline value, active orders, follow-ups due, conversion rate, repeat customers, upcoming delivery dates, inquiries by source. Every figure labelled "Demo data".
@@ -93,6 +97,7 @@ The prototype is an independent SaihanLabs demonstration. All business figures, 
 | ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
 | `0002_neutral_announcements` | Replaces the seeded announcement-bar texts (free shipping, complimentary alterations, appointments) with neutral ones. Only when the stored value is still exactly the seeded default. | One `settings` row. No schema change. Edited announcements are left alone. | `npm run db:rollback` restores the old texts, again only if the row still holds the new defaults. |
 | `0003` (W1b)                 | Quote builder tables and inquiry columns, see audit §5.                                                                                                                                | Additive; existing inquiries keep their data.                              | Drops the new tables and columns.                                                                 |
+| `0004` (W2)                  | `quotations` and `quotation_lines`; adds the `quotation` event type to `inquiry_events`.                                                                                               | Additive; no existing row changes.                                         | Drops both tables and the event type; refuses (and changes nothing) if a quotation event exists.  |
 
 Commands (from `server/`, local database only, after approval): `npm run db:migrate` applies pending migrations, `npm run db:rollback` undoes the latest one. Back up first with `pg_dump -Fc advance_suite > before-0002.dump`; restore with `pg_restore -c -d advance_suite before-0002.dump`.
 

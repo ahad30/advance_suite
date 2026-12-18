@@ -2,6 +2,8 @@ import { globalLimiter } from "@middlewares/rate-limit.middleware";
 import { type Express, Router } from "express";
 import catalogR from "./catalog.routes";
 import contentR from "./content.routes";
+import demoR from "./demo.routes";
+import ownerR from "./owner.routes";
 import productsR from "./products.routes";
 import searchR from "./search.routes";
 import systemR from "./system.routes";
@@ -17,5 +19,7 @@ export const setupRouter = (app: Express) => {
 	api.use(searchR);
 	api.use(contentR);
 	api.use(wholesaleR);
+	api.use(demoR);
+	api.use(ownerR);
 	app.use("/api", api);
 };
