@@ -2,6 +2,7 @@ import "express-async-errors";
 import configs from "@configs/config";
 import { httpLogger } from "@libs/logger";
 import { optionalAuth } from "@middlewares/auth.middleware";
+import { demoRoleMiddleware } from "@middlewares/demo-role.middleware";
 import { errorMiddleware, notFoundMiddleware } from "@middlewares/error.middleware";
 import { guestTokenMiddleware } from "@middlewares/guest-token.middleware";
 import { methodOverrideMiddleware } from "@middlewares/method-override.middleware";
@@ -36,6 +37,7 @@ export function buildApp(): Express {
 	app.use(cookieParser(configs.COOKIE.secret));
 	app.use(methodOverrideMiddleware);
 	app.use(guestTokenMiddleware);
+	app.use(demoRoleMiddleware);
 	app.use(optionalAuth);
 
 	//? uploaded file names are random UUIDs or content-specific seed paths, so they can be cached for a year

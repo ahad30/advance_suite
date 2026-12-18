@@ -19,6 +19,7 @@ An independent SaihanLabs demonstration prototype of a wholesale-first commerce 
 6. **Demo data is fictional and labelled.** No real customer names, emails or companies.
 7. **Never delete or weaken a test to make a suite pass.** Fix the code, or explain why the test is wrong and change it deliberately.
 8. **No secrets in code.** Configuration comes from `.env` (never committed). The client never sees an API key.
+9. **`DEMO_MODE` is a switch, not a login.** With it on, anyone can pick the Owner role and read every inquiry. The owner chose (18 Dec 2026) to keep the public demo on, so that deployment holds only fictional demo data. Real customer data needs real authentication first.
 
 ## Commands
 

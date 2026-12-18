@@ -70,6 +70,7 @@ const envSchema = z.object({
 	SEED_IMAGES: bool(!isTest),
 	RUN_MIGRATIONS: bool(false),
 	SEED_DEMO: bool(false),
+	DEMO_MODE: bool(isTest),
 });
 
 const parsed = envSchema.safeParse({ ...testDefaults, ...process.env });
@@ -142,6 +143,8 @@ const configs = {
 	SEED_IMAGES: env.SEED_IMAGES,
 	RUN_MIGRATIONS: env.RUN_MIGRATIONS,
 	SEED_DEMO: env.SEED_DEMO,
+	//? turns on the demo role switch and the owner tools; anyone can become the owner, so only demo data belongs here
+	DEMO_MODE: env.DEMO_MODE,
 };
 
 export type AppConfig = typeof configs;
