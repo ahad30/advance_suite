@@ -40,6 +40,7 @@ export const FOOTER_COLUMNS = [
 		title: "About",
 		links: [
 			{ label: "About this prototype", to: "/about" },
+			{ label: "Journal", to: "/journal" },
 			{ label: "Guided demo", to: "/demo" },
 			{ label: "Data and cookies", to: "/about#privacy" },
 		],

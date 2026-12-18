@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import Button from "@/components/Button/Button";
+import MaskReveal from "@/components/MaskReveal/MaskReveal";
 import Skeleton from "@/components/Skeleton/Skeleton";
 import { ASSET_CAPTIONS } from "@/content/heroAssets";
 import { homeAsset } from "@/content/homeAssets";
@@ -55,7 +56,7 @@ export default function Occasions() {
 				<div>
 					<p className="eyebrow">Shop by occasion</p>
 					<h2 id="home-occasions" className="mt-4 font-display text-display-sm font-medium text-balance">
-						Dressed for the moment.
+						<MaskReveal>Dressed for the moment.</MaskReveal>
 					</h2>
 				</div>
 				<Link
@@ -83,7 +84,7 @@ export default function Occasions() {
 					</Button>
 				</div>
 			) : (
-				<ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:auto-rows-[minmax(15rem,auto)] lg:grid-cols-12 lg:gap-5">
+				<ul className="focus-cards mt-12 grid gap-4 sm:grid-cols-2 lg:auto-rows-[minmax(15rem,auto)] lg:grid-cols-12 lg:gap-5">
 					{loading
 						? LAYOUT.map((layout, i) => (
 								<li key={i} className={cn(layout, i === 0 && "sm:col-span-2 lg:col-span-7")}>

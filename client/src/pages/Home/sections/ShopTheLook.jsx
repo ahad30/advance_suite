@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import MaskReveal from "@/components/MaskReveal/MaskReveal";
 import Skeleton from "@/components/Skeleton/Skeleton";
 import { homeAsset } from "@/content/homeAssets";
 import { LOOK } from "@/content/homeContent";
@@ -45,12 +46,12 @@ export default function ShopTheLook() {
 						<EditorialPicture
 							asset={photo}
 							sizes="(min-width: 1024px) 50vw, 100vw"
-							className="aspect-[5/5.4] bg-[#E7DFCF]"
+							className="aspect-[5/5.4] bg-[#1F1D1B]"
 							testId="home-look-picture"
 							fallback={
-								<div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_25%,#F4EEE2_0%,#E4DAC6_70%)]">
-									<span aria-hidden="true" className="absolute inset-y-0 left-[12%] w-px bg-[#CBBE9F]/60" />
-									<span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[16%] bg-[#D6CAB1]" />
+								<div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_25%,#4A443B_0%,#1C1B1A_70%)]">
+									<span aria-hidden="true" className="absolute inset-y-0 left-[12%] w-px bg-[#CDB98F]/25" />
+									<span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[16%] bg-[#2C2925]" />
 									<DrawnSuit cloth="navy" className="absolute bottom-[5%] left-1/2 h-[90%] -translate-x-1/2" />
 								</div>
 							}
@@ -91,7 +92,7 @@ export default function ShopTheLook() {
 				<div className="flex flex-col lg:col-span-6 xl:col-span-5">
 					<p className="eyebrow">Shop the look</p>
 					<h2 id="home-look" className="mt-4 font-display text-display-sm font-medium text-balance">
-						{LOOK.name}
+						<MaskReveal>{LOOK.name}</MaskReveal>
 					</h2>
 					<p className="mt-4 max-w-md text-base text-ink-muted">
 						{inspiration

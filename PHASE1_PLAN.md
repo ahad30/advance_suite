@@ -325,7 +325,7 @@ Sort labels come only from `SORT_OPTIONS` in `constants.js`: `[{ key: 'newest', 
 
 ## 5. Design tokens
 
-CSS variables live in `index.css`, and Tailwind reads them in `tailwind.config.js`. Dark mode switches on `[data-theme="dark"]`. Phase 1 ships light only, with dark values defined and a hidden toggle.
+CSS variables live in `index.css`, and Tailwind reads them in `tailwind.config.js`. Dark mode switches on `[data-theme="dark"]`. Phase 1 ships light only, with dark values defined and a hidden toggle. (Changed since: the dark "premium" palette is now the default in `:root`, and the original light palette is kept under `[data-theme="light"]`.)
 
 | Token                                                    | Light                                                                                                                            | Dark          | Use                                                       |
 | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ------------- | --------------------------------------------------------- |

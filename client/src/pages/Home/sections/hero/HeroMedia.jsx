@@ -24,8 +24,12 @@ export default function HeroMedia({ desktop, mobile, priority = false, tone, fal
 	const narrow = mobile ? heroAsset(mobile, supplied) : null;
 	const main = wide ?? narrow;
 	const caption = cn(
-		"absolute bottom-3 right-4 z-10 text-[10px] uppercase tracking-[0.18em] lg:bottom-6 lg:right-20",
-		tone === "dark" ? "text-[#F3EEE4]/55" : "text-ink-muted",
+		"absolute bottom-3 left-4 right-4 z-10 text-right text-[10px] uppercase tracking-[0.18em] lg:bottom-6 lg:left-auto lg:right-20",
+		main
+			? "text-[#F3EEE4]/85 [text-shadow:0_1px_3px_rgb(0_0_0/0.7)]"
+			: tone === "dark"
+				? "text-[#F3EEE4]/55"
+				: "text-ink-muted",
 	);
 
 	if (!main) {
@@ -38,7 +42,7 @@ export default function HeroMedia({ desktop, mobile, priority = false, tone, fal
 	}
 
 	const focal = {
-		"--focal-m": main.focal?.mobile ?? "50% 50%",
+		"--focal-m": (narrow ?? main).focal?.mobile ?? "50% 50%",
 		"--focal-d": main.focal?.desktop ?? "50% 50%",
 	};
 	return (

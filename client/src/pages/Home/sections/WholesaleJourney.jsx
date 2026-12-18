@@ -1,6 +1,7 @@
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 import Button from "@/components/Button/Button";
+import MaskReveal from "@/components/MaskReveal/MaskReveal";
 import { WHOLESALE_JOURNEY } from "@/content/homeContent";
 import { ILLUSTRATIVE_NOTE } from "@/content/wholesale";
 import { cn } from "@/utils/helpers";
@@ -19,7 +20,7 @@ export default function WholesaleJourney() {
 	return (
 		<section
 			aria-labelledby="home-wholesale-journey"
-			className="overflow-hidden bg-accent text-accent-ink section-y"
+			className="overflow-hidden bg-night text-[#F3EEE4] section-y"
 			data-testid="home-wholesale-journey"
 		>
 			<div className="container-page">
@@ -27,7 +28,7 @@ export default function WholesaleJourney() {
 					<div className="lg:col-span-7">
 						<p className="text-2xs uppercase tracking-[0.2em] text-[#CDB98F]">Your wholesale journey</p>
 						<h2 id="home-wholesale-journey" className="mt-4 font-display text-display-sm font-medium text-balance">
-							From first idea to finished order, in the open.
+							<MaskReveal>From first idea to finished order, in the open.</MaskReveal>
 						</h2>
 					</div>
 					<p className="text-sm opacity-70 lg:col-span-4 lg:col-start-9">
@@ -59,7 +60,7 @@ export default function WholesaleJourney() {
 							<div className="contents lg:sticky lg:top-32 lg:z-10 lg:flex lg:items-start lg:gap-8 lg:self-start">
 								<span
 									aria-hidden="true"
-									className="relative z-10 row-span-2 grid size-[2.3rem] shrink-0 place-items-center self-start rounded-full bg-accent lg:size-[4.3rem]"
+									className="relative z-10 row-span-2 grid size-[2.3rem] shrink-0 place-items-center self-start rounded-full bg-night lg:size-[4.3rem]"
 								>
 									<span
 										className={cn(

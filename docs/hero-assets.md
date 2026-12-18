@@ -20,7 +20,7 @@ This document lists the six image slots, what each image must show, and how to s
 
 - **Things an image must not imply:**
   - No real people, logos or labels without a model or property release.
-  - No factory, machinery or production-floor imagery. Nothing in the prototype may suggest manufacturing capabilities or credentials that haven't been confirmed (AGENTS.md, rule 5).
+  - No factory or production-floor imagery in the hero. A single tailor at work may appear only when captioned as a concept, never as Advance Suite's own workshop. The home page's Factory & campus demo section is the one exception, labelled as stock (see [homepage-assets.md](homepage-assets.md#rules-for-any-image)). Nothing in the prototype may suggest manufacturing capabilities or credentials that haven't been confirmed (AGENTS.md, rule 5).
 - **Nothing is downloaded by the code.** Files are added to the repository by hand, after the licence is checked.
 
 ## Where files go
@@ -77,7 +77,7 @@ A unit test (`client/src/content/heroContent.test.js`) checks that each slot kee
 
 **`craftDetail`**
 
-- **Subject:** a close-up of a craftsmanship detail: a woven neck label on a jacket lining, hand stitching on a lapel, or a buttonhole.
+- **Subject:** a close-up of a craftsmanship detail (a woven neck label on a jacket lining, hand stitching on a lapel, a buttonhole) or a tailor at work. The inset's caption starts with "Concept", so it is never read as the owner's workshop.
 - **Background:** dark, so it reads as a framed inset at about 140 px wide on desktop.
 - **Labels:** must not show any real brand. Leave it blank, or use "Your label".
 
@@ -89,12 +89,12 @@ A unit test (`client/src/content/heroContent.test.js`) checks that each slot kee
 
 ## Current images
 
-| Slot                                   | Unsplash photo                                         | Photographer    | Crop and notes                                                                                               |
-| -------------------------------------- | ------------------------------------------------------ | --------------- | ------------------------------------------------------------------------------------------------------------ |
-| `wholesaleDesktop` / `wholesaleMobile` | [Z164NLbealo](https://unsplash.com/photos/Z164NLbealo) | Araf Ibne Alam  | Plain jackets on a rail, **mirrored** so the jackets sit to the right of the headline; 16:9 and 4:5 crops    |
-| `retailDesktop` / `retailMobile`       | [WdJkXFQ4VHY](https://unsplash.com/photos/WdJkXFQ4VHY) | Ben Rosett      | Grey jacket, hand at the tie; 16:9 crop at 35% height, 4:5 crop centred                                      |
-| `craftDetail`                          | [MujZAKea8Lw](https://unsplash.com/photos/MujZAKea8Lw) | Hardini Lestari | Lapel and pocket square; 4:5 crop at 62% width. Shown as a framed inset over slide 1's photograph on desktop |
-| `architecture`                         | none                                                   |                 | Only used behind the drawn scenes, so it is not needed while slides 1 and 2 have photographs                 |
+| Slot                                   | Unsplash photo                                         | Photographer   | Crop and notes                                                                                                                                                                |
+| -------------------------------------- | ------------------------------------------------------ | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `wholesaleDesktop` / `wholesaleMobile` | [29pFbI_D1Sc](https://unsplash.com/photos/29pFbI_D1Sc) | Tamarcus Brown | Man in a blue suit on a street, to the right of the headline; 16:9 crop at 30% height, 4:5 crop at 68% width, shown from the top on phones so his face is on the first screen |
+| `retailDesktop` / `retailMobile`       | [WdJkXFQ4VHY](https://unsplash.com/photos/WdJkXFQ4VHY) | Ben Rosett     | Grey jacket, hand at the tie; 16:9 crop at 35% height, 4:5 crop centred                                                                                                       |
+| `craftDetail`                          | [aNZRsjiB7x8](https://unsplash.com/photos/aNZRsjiB7x8) | Anil Reddy     | A tailor stitching dark cloth at a sewing machine; 4:5 crop. Framed inset over slide 1 on desktop, captioned "Concept"                                                        |
+| `architecture`                         | none                                                   |                | Only used behind the drawn scenes, so it is not needed while slides 1 and 2 have photographs                                                                                  |
 
 The licence terms, the model-release caveat and the replacement steps are the same as in [homepage-assets.md](homepage-assets.md#current-images); hero files live in `client/public/hero/`.
 

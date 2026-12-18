@@ -53,7 +53,7 @@ export const HERO_SLIDES = [
 		eyebrow: "The digital tailoring experience",
 		title: ["Make It", "Uniquely Yours."],
 		text: "Explore fabrics, refine every detail and create a garment that reflects your individuality.",
-		tone: "light",
+		tone: "dark",
 		primary: { label: "Enter Suit Studio", to: "/suit-studio", testId: "hero-studio" },
 		secondary: { label: "Request a wholesale quote", to: "/quote", testId: "hero-studio-quote" },
 		photo: {},

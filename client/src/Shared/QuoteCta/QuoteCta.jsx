@@ -9,7 +9,11 @@ export default function QuoteCta({
 	text = "Tell us the garments, sizes and quantities you need. A quotation comes back line by line, ready to revise.",
 }) {
 	return (
-		<section aria-labelledby="quote-cta-title" className="bg-accent text-accent-ink" data-testid="quote-cta">
+		<section
+			aria-labelledby="quote-cta-title"
+			className="border-y border-line bg-night text-[#F3EEE4]"
+			data-testid="quote-cta"
+		>
 			<div className="container-page flex flex-col gap-8 py-14 md:flex-row md:items-center md:justify-between md:py-16">
 				<div className="max-w-2xl">
 					<h2 id="quote-cta-title" className="font-display text-display-sm font-medium text-balance">

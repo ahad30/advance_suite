@@ -13,7 +13,7 @@ export default function Tooltip({ content, side = "top", children }) {
 				<RadixTooltip.Content
 					side={side}
 					sideOffset={6}
-					className="z-50 max-w-xs bg-ink px-3 py-2 text-xs text-bg shadow-2 data-[state=closed]:animate-fade-out data-[state=delayed-open]:animate-fade-in"
+					className="z-50 max-w-xs border border-line bg-panel px-3 py-2 text-xs text-ink shadow-2 data-[state=closed]:animate-fade-out data-[state=delayed-open]:animate-fade-in"
 				>
 					{content}
 					<RadixTooltip.Arrow className="fill-ink" />

@@ -1,8 +1,15 @@
-import CraftStories from "./CraftStories";
+import ClothReveal from "./ClothReveal";
 import CraftStory from "./CraftStory";
+import FactoryCampus from "./FactoryCampus";
 import FabricLibrary from "./FabricLibrary";
 import FinalInvitation from "./FinalInvitation";
 import FitGuide from "./FitGuide";
+import BrandWall from "./BrandWall";
+import HomeJournal from "./HomeJournal";
+import HomeNewsletter from "./HomeNewsletter";
+import Lookbook from "./Lookbook";
+import MarqueeBand from "./MarqueeBand";
+import NewThisSeason from "./NewThisSeason";
 import Occasions from "./Occasions";
 import PrivateLabelStudio from "./PrivateLabelStudio";
 import ShopTheLook from "./ShopTheLook";
@@ -17,15 +24,22 @@ import WholesaleJourney from "./WholesaleJourney";
 export default function BelowTheFold({ cloth, onCloth }) {
 	return (
 		<>
+			<MarqueeBand />
 			<ShopTheLook />
+			<NewThisSeason />
+			<Lookbook />
 			<SuitAtelier cloth={cloth} onCloth={onCloth} />
 			<FabricLibrary />
+			<ClothReveal />
 			<CraftStory />
+			<FactoryCampus />
+			<BrandWall />
 			<PrivateLabelStudio />
 			<Occasions />
-			<CraftStories />
+			<HomeJournal />
 			<WholesaleJourney />
 			<FitGuide />
+			<HomeNewsletter />
 			<FinalInvitation />
 		</>
 	);

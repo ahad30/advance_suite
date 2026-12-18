@@ -13,7 +13,7 @@ export default function CookieConsent() {
 	return (
 		<section
 			aria-label="Cookie notice"
-			className="fixed inset-x-4 bottom-4 z-40 max-w-md bg-ink p-5 text-bg shadow-2 animate-rise-in sm:left-6 sm:right-auto"
+			className="fixed inset-x-4 bottom-4 z-40 max-w-md border border-line bg-panel p-5 text-ink shadow-2 animate-rise-in sm:left-6 sm:right-auto"
 			data-testid="cookie-notice"
 		>
 			<p className="text-sm leading-relaxed">

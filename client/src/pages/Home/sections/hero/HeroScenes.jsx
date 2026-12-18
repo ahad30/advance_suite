@@ -38,7 +38,7 @@ function SlotImage({ slot, className }) {
 	);
 }
 
-/** @param {{ tone: "night" | "charcoal" | "ivory" }} props */
+/** @param {{ tone: "night" | "charcoal" | "gallery" | "ivory" }} props */
 function Backdrop({ tone }) {
 	return heroAsset("architecture") ? (
 		<SlotImage slot="architecture" className="absolute inset-0 h-full w-full object-cover" />
@@ -142,7 +142,7 @@ export function CraftDetail({ className = "" }) {
 				)}
 			</div>
 			<figcaption className="border-t border-[#CDB98F]/25 px-3 py-2 text-[10px] uppercase tracking-[0.18em] text-[#F3EEE4]/70">
-				{supplied ? (supplied.credit ?? ASSET_CAPTIONS[supplied.kind]) : "Your label · concept"}
+				{supplied ? `Concept · ${supplied.credit ?? ASSET_CAPTIONS[supplied.kind]}` : "Your label · concept"}
 			</figcaption>
 		</figure>
 	);
@@ -208,7 +208,7 @@ export function RetailScene() {
 }
 
 /**
- * Slide 3's stage: the suit in the chosen cloth on a plinth, in an ivory gallery. On phones the cloth picker sits
+ * Slide 3's stage: the suit in the chosen cloth on a plinth, in a dimly lit gallery. On phones the cloth picker sits
  * in the stage, under the suit, so a swatch and the change it makes are on screen together.
  * @param {{ fabric: { slug?: string, name: string, colorHex: string, weave: string } | undefined, children?: import("react").ReactNode }} props
  */
@@ -218,12 +218,12 @@ export function ShowroomStage({ fabric, children }) {
 	return (
 		<div className="absolute inset-0" data-testid="hero-stage" data-fabric={slug}>
 			<Depth depth={6}>
-				<Backdrop tone="ivory" />
+				<Backdrop tone="gallery" />
 			</Depth>
 			<Depth depth={18}>
 				<div
 					aria-hidden="true"
-					className="absolute bottom-[37%] left-1/2 h-[4%] w-[50%] -translate-x-1/2 rounded-[50%] bg-[#C9BBA0] shadow-[0_18px_40px_-12px_rgba(60,45,20,0.45)] sm:w-[34%] lg:bottom-[3%] lg:left-auto lg:right-[7%] lg:h-[7%] lg:w-[30%] lg:translate-x-0"
+					className="absolute bottom-[37%] left-1/2 h-[4%] w-[50%] -translate-x-1/2 rounded-[50%] bg-[#5C5446] shadow-[0_18px_40px_-12px_rgba(0,0,0,0.7)] sm:w-[34%] lg:bottom-[3%] lg:left-auto lg:right-[7%] lg:h-[7%] lg:w-[30%] lg:translate-x-0"
 				/>
 				<div className="absolute bottom-[38.5%] left-1/2 h-[56%] -translate-x-1/2 lg:bottom-[7%] lg:left-auto lg:right-[12%] lg:h-[84%] lg:translate-x-0">
 					<div key={slug} className="h-full motion-safe:animate-[hero-cloth-in_600ms_ease-out]">
@@ -232,7 +232,7 @@ export function ShowroomStage({ fabric, children }) {
 				</div>
 			</Depth>
 			{children && (
-				<div className="absolute inset-x-0 bottom-0 border-t border-[#A88F62]/25 bg-[#ECE5D7]/90 px-4 pb-9 pt-4 sm:px-6 lg:hidden">
+				<div className="absolute inset-x-0 bottom-0 border-t border-[#CDB98F]/20 bg-[#121214]/90 px-4 pb-9 pt-4 sm:px-6 lg:hidden">
 					{children}
 				</div>
 			)}

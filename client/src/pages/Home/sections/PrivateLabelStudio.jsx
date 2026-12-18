@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import { useState } from "react";
 import Button from "@/components/Button/Button";
 import Input from "@/components/Input/Input";
+import MaskReveal from "@/components/MaskReveal/MaskReveal";
 import { SCENE_CLOTHS } from "@/content/heroSlides";
 import PackagingPreview from "@/features/Studio/PackagingPreview";
 import SuitIllustration from "@/features/Studio/SuitIllustration";
@@ -20,12 +21,12 @@ export default function PrivateLabelStudio() {
 	const set = (patch) => setLabel((l) => ({ ...l, ...patch }));
 
 	return (
-		<section aria-labelledby="home-private-label" className="bg-[#F3EEE4] section-y" data-testid="home-private-label">
+		<section aria-labelledby="home-private-label" className="bg-surface section-y" data-testid="home-private-label">
 			<div className="container-page grid gap-14 lg:grid-cols-12 lg:gap-16">
 				<div className="lg:col-span-5">
 					<p className="eyebrow">Your brand, your identity</p>
 					<h2 id="home-private-label" className="mt-4 font-display text-display-sm font-medium text-balance">
-						See your name inside the jacket.
+						<MaskReveal>See your name inside the jacket.</MaskReveal>
 					</h2>
 					<p className="mt-4 max-w-md text-base text-ink-muted">
 						Type a brand name and choose how it is woven and packed. The preview is a concept to talk through, not a
@@ -84,7 +85,7 @@ export default function PrivateLabelStudio() {
 							Concept · inside label
 						</p>
 					</div>
-					<figure className="relative z-10 -mt-24 w-[72%] border border-black/5 bg-[#EFE9DD] p-3 shadow-[0_24px_60px_-28px_rgba(0,0,0,0.45)] sm:absolute sm:bottom-[-6%] sm:left-0 sm:mt-0 sm:w-[48%]">
+					<figure className="relative z-10 -mt-24 w-[72%] border border-line bg-surface-2 p-3 shadow-[0_24px_60px_-28px_rgba(0,0,0,0.8)] sm:absolute sm:bottom-[-6%] sm:left-0 sm:mt-0 sm:w-[48%]">
 						<PackagingPreview packaging={label.packaging} brand={label.brand} labelStyle={label.labelStyle} />
 						<figcaption className="mt-2 text-[10px] uppercase tracking-[0.18em] text-ink-muted">
 							Concept · packaging

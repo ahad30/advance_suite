@@ -66,6 +66,34 @@ test.describe("Home sections", () => {
 		await expect(page.getByTestId("quote-step-title")).toHaveText("Cloths to sample");
 	});
 
+	test("From fabric to lifestyle: drag, tap or use the arrow keys to move between cloth and suit", async ({ page }) => {
+		await page.goto("/");
+		const section = await reach(page, "home-cloth-reveal");
+		const frame = page.getByTestId("home-cloth-reveal-frame");
+		await expect(frame).toHaveAttribute("data-position", "50");
+		await expect(section.getByRole("img")).toHaveCount(2);
+		for (const img of await section.getByRole("img").all()) {
+			await img.scrollIntoViewIfNeeded();
+			await expect.poll(() => img.evaluate((el) => el.complete && el.naturalWidth > 0)).toBe(true);
+		}
+
+		const box = await frame.boundingBox();
+		const y = box.y + box.height / 2;
+		await page.mouse.move(box.x + box.width * 0.5, y);
+		await page.mouse.down();
+		await page.mouse.move(box.x + box.width * 0.2, y, { steps: 6 });
+		await page.mouse.up();
+		await expect(frame).toHaveAttribute("data-position", "20");
+		await expect(page.getByTestId("home-cloth-reveal-cloth")).toHaveCSS("clip-path", "inset(0px 80% 0px 0px)");
+
+		await page.getByTestId("home-cloth-reveal-slider").focus();
+		await page.keyboard.press("ArrowRight");
+		await page.keyboard.press("ArrowRight");
+		await expect(frame).toHaveAttribute("data-position", "22");
+		await page.keyboard.press("End");
+		await expect(frame).toHaveAttribute("data-position", "100");
+	});
+
 	test("Private label: the brand name shows in the preview and is never sent", async ({ page }) => {
 		const sent = [];
 		page.on("request", (req) => {
@@ -142,6 +170,71 @@ test.describe("Home sections", () => {
 		}
 	});
 
+	test("New this season: the newest pieces drag sideways and open their product", async ({ page, isMobile }) => {
+		await page.goto("/");
+		await reach(page, "home-new-season");
+		const rail = page.getByTestId("home-new-season-rail");
+		await expect(rail.getByRole("listitem").first().getByRole("link")).toBeVisible();
+		const start = await rail.evaluate((el) => el.scrollLeft);
+		if (isMobile) {
+			await page.getByTestId("home-new-season-next").click();
+		} else {
+			const box = await rail.boundingBox();
+			await page.mouse.move(box.x + box.width * 0.7, box.y + box.height / 2);
+			await page.mouse.down();
+			await page.mouse.move(box.x + box.width * 0.3, box.y + box.height / 2, { steps: 8 });
+			await page.mouse.up();
+		}
+		await expect.poll(() => rail.evaluate((el) => el.scrollLeft)).toBeGreaterThan(start);
+		await expect(page).toHaveURL(/\/$/);
+		const first = rail.getByRole("listitem").nth(1).getByRole("link");
+		const href = await first.getAttribute("href");
+		await first.click();
+		await expect(page).toHaveURL(new RegExp(`${href}$`));
+	});
+
+	test("Brand: the demo labels are marked as fictional and lead to private label", async ({ page }) => {
+		await page.goto("/");
+		const section = await reach(page, "home-brand");
+		await expect(section).toContainText("None of them is a client");
+		await page.getByTestId("home-brand-cta").click();
+		await expect(page).toHaveURL(/\/private-label$/);
+	});
+
+	test("Journal: a post opens as an article, and the list filters by subject", async ({ page }) => {
+		await page.goto("/");
+		const section = await reach(page, "home-journal");
+		const link = section.getByRole("article").first().getByRole("link");
+		const title = await link.textContent();
+		await link.click();
+		await expect(page.getByRole("heading", { level: 1 })).toHaveText(title ?? "");
+		await expect(page.getByTestId("journal-article")).toContainText("Demo article");
+		await page.getByRole("link", { name: "Journal", exact: true }).first().click();
+		await expect(page).toHaveURL(/\/journal$/);
+		const cards = page.locator("[data-testid^=journal-card-]");
+		await expect(cards.first()).toBeVisible();
+		const all = await cards.count();
+		await page.getByTestId("journal-tag-fabric").click();
+		await expect(page.getByTestId("journal-tag-fabric")).toHaveAttribute("aria-pressed", "true");
+		const fabric = await cards.count();
+		expect(fabric).toBeGreaterThan(0);
+		expect(fabric).toBeLessThan(all);
+	});
+
+	test("Newsletter: a bad address is refused, a good one turns the card over", async ({ page }) => {
+		await page.goto("/");
+		await reach(page, "home-newsletter");
+		await page.getByTestId("home-newsletter-card-email").fill("not-an-address");
+		await page.getByTestId("home-newsletter-card-submit").click();
+		await expect(page.getByTestId("home-newsletter-card").getByRole("alert")).toHaveText("Enter a valid email address");
+		//? the browser logs the expected 422 as a console error
+		page.problems.length = 0;
+		//? writes one row to the local dev database, like the quote tests do
+		await page.getByTestId("home-newsletter-card-email").fill(`e2e-${Date.now()}@example.test`);
+		await page.getByTestId("home-newsletter-card-submit").click();
+		await expect(page.getByTestId("home-newsletter-card-done")).toContainText("Thank you.");
+	});
+
 	test("Final invitation: four ways to begin", async ({ page }) => {
 		await page.goto("/");
 		await reach(page, "home-final");
@@ -152,6 +245,41 @@ test.describe("Home sections", () => {
 	});
 });
 
+test.describe("Home gallery and factory", () => {
+	test("Lookbook: a filter narrows the mosaic, and a look opens full screen and steps on", async ({ page }) => {
+		await page.goto("/");
+		await reach(page, "home-lookbook");
+		const tiles = page.locator('[data-testid^="home-lookbook-item-"]');
+		await expect(tiles).toHaveCount(12);
+		await page.getByTestId("home-lookbook-filter-wedding").click();
+		await expect(page.getByTestId("home-lookbook-filter-wedding")).toHaveAttribute("aria-pressed", "true");
+		await expect(tiles).toHaveCount(2);
+		await tiles.first().click();
+		const box = page.getByTestId("lookbook-lightbox");
+		await expect(box).toBeVisible();
+		await expect(page.getByTestId("lookbook-counter")).toHaveText("01 / 02");
+		await page.keyboard.press("ArrowRight");
+		await expect(page.getByTestId("lookbook-counter")).toHaveText("02 / 02");
+		await page.getByTestId("lookbook-next").click();
+		await expect(page.getByTestId("lookbook-counter")).toHaveText("01 / 02");
+		await page.keyboard.press("Escape");
+		await expect(box).toBeHidden();
+		await expect(tiles.first()).toBeFocused();
+	});
+
+	test("Factory and campus: photographs load and are labelled as demo stock", async ({ page }) => {
+		await page.goto("/");
+		const section = await reach(page, "home-factory");
+		await expect(page.getByTestId("home-factory-note")).toContainText("Not Advance Suite's premises");
+		const photos = section.locator('[data-media="photo"]');
+		await expect(photos).toHaveCount(6);
+		await page.getByTestId("home-campus").scrollIntoViewIfNeeded();
+		await expect
+			.poll(() => section.locator("img").evaluateAll((imgs) => imgs.every((i) => i.complete && i.naturalWidth > 0)))
+			.toBe(true);
+	});
+});
+
 test.describe("Home page layout", () => {
 	for (const width of [375, 390, 768, 1440, 1920]) {
 		test(`has no sideways scroll at ${width}px`, async ({ page, isMobile }) => {
@@ -159,7 +287,22 @@ test.describe("Home page layout", () => {
 			await page.setViewportSize({ width, height: 900 });
 			await page.goto("/");
 			await reach(page, "home-final");
-			for (const id of ["home-look", "home-atelier", "home-craft", "home-occasions", "home-fit", "home-final"]) {
+			for (const id of [
+				"home-marquee",
+				"home-look",
+				"home-new-season",
+				"home-lookbook",
+				"home-atelier",
+				"home-cloth-reveal",
+				"home-craft",
+				"home-factory",
+				"home-brand",
+				"home-occasions",
+				"home-journal",
+				"home-fit",
+				"home-newsletter",
+				"home-final",
+			]) {
 				await page.getByTestId(id).scrollIntoViewIfNeeded();
 			}
 			const overflow = await page.evaluate(

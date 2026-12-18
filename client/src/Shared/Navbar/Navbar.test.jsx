@@ -58,6 +58,32 @@ describe("Navbar", () => {
 		expect(header).toHaveAttribute("data-scrolled", "false");
 		expect(header.firstElementChild).toHaveClass("h-20");
 	});
+
+	it("tucks away while scrolling down, comes back on the way up, and stays while the pointer is on it", async () => {
+		stubApi();
+		renderWithProviders(<Navbar />);
+		const header = screen.getByTestId("site-header");
+
+		await scrollTo(600);
+		await scrollTo(900);
+		expect(header).toHaveAttribute("data-hidden", "true");
+		await scrollTo(860);
+		expect(header).toHaveAttribute("data-hidden", "false");
+
+		await scrollTo(1200);
+		expect(header).toHaveAttribute("data-hidden", "true");
+		await userEvent.hover(header);
+		expect(header).toHaveAttribute("data-hidden", "false");
+	});
+
+	it("never tucks away under reduced motion", async () => {
+		globalThis.__reducedMotion = true;
+		stubApi();
+		renderWithProviders(<Navbar />);
+		await scrollTo(600);
+		await scrollTo(1400);
+		expect(screen.getByTestId("site-header")).toHaveAttribute("data-hidden", "false");
+	});
 });
 
 describe("MegaMenu", () => {
